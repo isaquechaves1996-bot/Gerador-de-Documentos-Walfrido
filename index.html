@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3b6e">
+<title>Gerador de Contratos e Procurações</title>
+<style>:root{--ink:#16213a;--acc:#1d3b6e;--acc2:#2c5aa0;--line:#d8deea;--bg:#eef1f6;--card:#fff;--mut:#5a6579;--bad:#b3261e;--ok:#1d7a4c;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+body.lock{overflow:hidden}
+.top{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
+.top h1{font-size:18px;margin:0;font-weight:650}.top p{margin:2px 0 0;font-size:12.5px;opacity:.8}
+.top button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600}
+main{max-width:640px;margin:0 auto;padding:14px 14px 0}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(20,33,58,.06),0 4px 14px rgba(20,33,58,.04)}
+.card h2{font-size:17px;margin:0 0 12px;color:var(--acc)}
+.sub{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px;display:flex;gap:8px;align-items:center}
+.tag{font-size:11px;background:#e7edf8;color:var(--acc);border-radius:20px;padding:2px 9px;text-transform:none;letter-spacing:0;font-weight:600}
+.fld{display:block;margin:0 0 12px}
+.fld>span{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px;color:#2b3550}
+.fld small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea,input:not([type]){width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:12px 12px;min-height:48px;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%235a6579' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+textarea{resize:vertical;line-height:1.4}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc2);box-shadow:0 0 0 3px rgba(44,90,160,.16)}
+.fld.warn input,.fld.warn select,.fld.warn textarea{border-color:#d9822b;background:#fff9f1}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.money{position:relative;display:flex;align-items:center}
+.money i{position:absolute;left:13px;font-style:normal;color:var(--mut);font-weight:600;pointer-events:none}
+.money i+input,.money input:first-child:not(:only-child){}
+.money input{padding-left:42px}
+.money i.suf{left:auto;right:13px}.money i.suf~*{}
+.money input:has(+i.suf){padding-left:12px;padding-right:34px}
+.money .mini{margin-left:8px;flex:none}
+.money input[data-m=cnpj]{padding-left:12px}
+.seg{display:flex;background:#e8ecf4;border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:11px 8px;font:inherit;font-size:15px;font-weight:600;color:var(--mut);min-height:44px}
+.seg button.on{background:#fff;color:var(--acc);box-shadow:0 1px 4px rgba(20,33,58,.18)}
+.seg.stack{flex-direction:column}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk b{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #b7c0d1;background:#fff;margin-top:1px;position:relative}
+.chk input:checked+b{background:var(--acc);border-color:var(--acc)}
+.chk input:checked+b::after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.chk input:focus-visible+b{box-shadow:0 0 0 3px rgba(44,90,160,.25)}
+.chk span{font-size:15.5px;font-weight:600}.chk small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px}
+.chips .chk{background:#f3f6fb;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.blk{border-top:1px solid var(--line);margin-top:12px;padding-top:2px}
+.warnbox{background:#fff8ec;border:1.5px solid #f0d6a6;border-radius:12px;padding:4px 12px 8px;margin-top:12px}
+.note{font-size:13.5px;color:var(--mut);margin:6px 0 10px}.note.bad{color:var(--bad);font-weight:600}
+.rep{background:#f6f8fc;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.rep-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.x{background:transparent;border:0;color:var(--bad);font:inherit;font-size:14px;font-weight:600;padding:6px 4px}
+.add{width:100%;background:#fff;color:var(--acc);border:1.5px dashed #9db0d3;border-radius:12px;padding:13px;font:inherit;font-weight:650;font-size:15px;margin:2px 0 12px;min-height:48px}
+.mini{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:0 14px;min-height:48px;font:inherit;font-weight:650;font-size:14px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{background:#e7edf8;color:var(--acc);border:0;border-radius:22px;padding:10px 14px;font:inherit;font-size:14px;font-weight:650;min-height:42px}
+details{margin:6px 0 4px}summary{cursor:pointer;font-weight:650;color:var(--acc2);padding:10px 0;font-size:15px}
+.summary{background:#f1f5fb;border-radius:12px;padding:6px 14px 10px;margin-top:14px}
+.srow{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #e2e8f3;font-size:14.5px}.srow:last-child{border:0}.srow b{text-align:right}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin:6px 10px 18px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:6}
+.bar button{display:block;width:100%;max-width:640px;margin:0 auto;background:var(--acc);color:#fff;border:0;border-radius:14px;min-height:54px;font:inherit;font-size:17px;font-weight:700}
+#sheet{position:fixed;inset:0;background:rgba(14,22,40,.5);z-index:20;display:none;align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+.sh{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.grab{width:44px;height:5px;background:#cfd6e4;border-radius:5px;margin:0 auto 12px}
+.sh h3{margin:0 0 2px;font-size:19px;color:var(--acc)}.sh p{margin:0 0 14px;color:var(--mut);font-size:14.5px}
+.sh button{display:block;width:100%;border:0;border-radius:13px;min-height:54px;margin-bottom:10px;font:inherit;font-size:16.5px;font-weight:700}
+.sh .pdf{background:var(--acc);color:#fff}.sh .doc{background:#2b6cb0;color:#fff}
+.sh .ghost{background:#eef1f6;color:var(--ink);font-weight:650}
+.pv-wrap{width:100%;overflow:hidden;border:1.5px solid var(--line);border-radius:10px;background:#fff;margin-bottom:12px}
+.pv-scale{width:595px;transform-origin:0 0}
+.pv-page{background:#fff;color:#000}
+.pv-contrato{font-family:Aptos,"Segoe UI",Calibri,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.15;padding:71px 85px}
+.pv-proc{font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.3;padding:62px 57px}
+.pv-p{word-wrap:break-word}
+.pv-box{border:.75px solid #000;padding:6px;display:flex;gap:0}.pv-lab{flex:none;width:106px}
+.pv-box>div:last-child{flex:1;min-width:0}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#1c2740;color:#fff;border-radius:12px;padding:12px 16px;font-size:14.5px;max-width:90vw;opacity:0;pointer-events:none;transition:.22s;z-index:30;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+
+.pv-hd{text-align:right;margin:-30px 0 24px;font-family:"Century Gothic",Arial,sans-serif}
+.pv-hd .n1{font-size:16px;color:#404040}.pv-hd .n2{font-size:12px;margin-top:3px;padding:0 8px 6px 120px;border-bottom:.6px solid #5a6a5a}
+.pv-ft{text-align:center;font:9.5px Calibri,Arial,sans-serif;margin-top:36px}.pv-ft span{font-size:10.5px;color:#3355a0}
+
+.pv-hd{margin:-30px 0 24px}.pv-hd .n1{font-size:18px;letter-spacing:.06em;color:#2b3849}.pv-hd .n2{font-size:10.5px;letter-spacing:.05em;color:#616b7a;margin-top:3px;padding-bottom:7px;border-bottom:.6px solid #9ea8b8}
+.pv-ft{border-top:.6px solid #9ea8b8;padding-top:6px;font-size:9px;color:#4d5766;line-height:1.5}.pv-ft span{font-size:9.5px;color:#2c5594}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>Contratos e Procurações</h1><p>Walfrido Gonçalves Filho, Advocacia</p></div><button id="btnNovo" type="button">Novo</button></header>
+<main id="app"></main>
+<div class="bar"><button id="btnGerar" type="button">Gerar documento</button></div>
+<div id="sheet" role="dialog" aria-modal="true"><div class="sh">
+  <div class="grab"></div>
+  <h3 id="shTitle"></h3><p>Escolha o formato do arquivo.</p>
+  <button id="btnPdf" class="pdf" type="button">Baixar em PDF</button>
+  <button id="btnDocx" class="doc" type="button">Baixar em Word (.docx)</button>
+  <button id="btnShare" class="ghost" type="button" hidden>Compartilhar PDF</button>
+  <button id="pvBtn" class="ghost" type="button">Ver prévia</button>
+  <div id="pv" hidden></div>
+  <button id="btnClose" class="ghost" type="button">Fechar</button>
+</div></div>
+<div id="toast" role="status"></div>
+<script>'use strict';
+/* =====================================================================
+   NÚCLEO: dados fixos, textos, cálculo, modelo de documento, PDF e DOCX
+   ===================================================================== */
+
+const NB = ' ';
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ESTADOS = {AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
+
+/* ---------- Dados fixos do advogado (editar aqui se mudarem) ---------- */
+const WG = {
+  contratado: '**CONTRATADO: WALFRIDO GONÇALVES FILHO**, brasileiro, casado, advogado, inscrito na OAB/PR sob nº **62.750**, integrante da sociedade individual de advocacia **Walfrido Gonçalves Filho – Sociedade Individual de Advocacia**, inscrita no CNPJ sob nº **59.625.357/0001-08**, com escritório profissional na Rua Frederico Balhs, nº 123, Centro, CEP 84010-560, Ponta Grossa, Paraná, e-mail **walfrido@walfrido.adv.br**;',
+  outorgante: '**WALFRIDO GONÇALVES FILHO**, brasileiro, advogado, inscrito na OAB nº 62.750/PR, no CPF nº 373.139.089-209, residente e domiciliado em Ponta Grossa, Paraná, na Rua Alvarez de Azevedo nº 425, casa, Bairro Ronda, CEP nº 84051-540, e-mail: walfrido@walfrido.adv.br,',
+  outorgado: '**WALFRIDO GONÇALVES FILHO**, brasileiro, casado, advogado, inscrito na OAB/PR sob nº **62.750**, integrante da sociedade individual de advocacia **Walfrido Gonçalves Filho – Sociedade Individual de Advocacia**, inscrita no CNPJ sob nº **59.625.357/0001-08**, com escritório profissional na Rua Frederico Balhs, nº 123, Centro, CEP 84010-560, Ponta Grossa, Paraná, e-mail walfrido@walfrido.adv.br, onde recebe avisos e intimações, ao qual confere os seguintes,',
+  assinatura: ['WALFRIDO GONÇALVES FILHO', 'OAB/PR nº 62.750']
+};
+
+const CRIM = 'Não estão incluídas neste contrato a defesa ou atuação em persecução criminal, inquéritos policiais, ações penais ou quaisquer medidas de natureza criminal.';
+const CRED_TRIB = {sobre:'os créditos abrangidos', rel:'aos créditos', obj:'aos créditos objeto deste contrato', rel2:'aos créditos abrangidos por este instrumento'};
+const CRED_GEN  = {sobre:'o objeto deste contrato', rel:'ao objeto deste contrato', obj:'ao objeto deste contrato', rel2:'ao objeto deste instrumento'};
+const SERV_REC = 'elaboração e acompanhamento de apelações, agravos, embargos e demais recursos necessários, inclusive recursos dirigidos aos tribunais superiores, quando tecnicamente cabíveis';
+const SERV_AUD = 'participação em audiências, reuniões e diligências relacionadas diretamente ao objeto contratado';
+
+const PRESETS = {
+  trib: {
+    nome: 'Tributário (autos de infração e execução fiscal)',
+    objeto: 'a prestação de serviços advocatícios destinados à análise, defesa e acompanhamento das medidas administrativas e judiciais relacionadas aos créditos tributários',
+    servicos: ['análise dos autos, documentos e fundamentos dos lançamentos tributários','elaboração e apresentação de defesas e manifestações na esfera administrativa','acompanhamento do processo perante o Conselho de Contribuintes de Ponta Grossa, Paraná','ajuizamento, acompanhamento e defesa nas medidas judiciais cabíveis',SERV_REC,SERV_AUD,'adoção das medidas necessárias à tentativa de extinção, redução, anulação ou inexigibilidade dos créditos tributários discutidos'].join('\n'),
+    excl: CRIM,
+    proveito: 'o valor dos créditos tributários efetivamente extintos, reduzidos, anulados ou afastados em benefício da CONTRATANTE',
+    hipoteses: 'qualquer forma de obtenção de proveito econômico pela CONTRATANTE, inclusive por decisão administrativa ou judicial, reconhecimento de inexigibilidade, redução ou cancelamento do débito, compensação, transação ou composição',
+    apuracao: 'serão considerados os valores originalmente exigidos ou aqueles que deixarem de ser exigidos em razão da atuação do CONTRATADO',
+    garantia: 'de resultado, de extinção dos créditos tributários ou de acolhimento das teses defendidas',
+    cred: CRED_TRIB, subst: true,
+    finalidade: 'propor ação, apresentar defesa e interpor recursos em processos administrativos e judiciais relativos a créditos tributários',
+    espSug: 'Autos de Execução Fiscal/Infração', complSug: 'lavrados pelo Município de Ponta Grossa, Paraná'
+  },
+  prev: {
+    nome: 'Previdenciário (INSS, aposentadoria e benefícios)',
+    objeto: 'a prestação de serviços advocatícios destinados à análise, requerimento, defesa e acompanhamento de benefício previdenciário perante o Instituto Nacional do Seguro Social (INSS) e a Justiça Federal',
+    servicos: ['análise da documentação, do histórico contributivo e dos requisitos do benefício pretendido','elaboração e protocolo de requerimentos, defesas e recursos na esfera administrativa, inclusive perante o Conselho de Recursos da Previdência Social','ajuizamento, acompanhamento e defesa nas medidas judiciais cabíveis',SERV_REC,'participação em audiências, perícias, reuniões e diligências relacionadas diretamente ao objeto contratado','acompanhamento do cumprimento da decisão e da expedição dos valores devidos'].join('\n'),
+    excl: CRIM,
+    proveito: 'o valor dos benefícios, das prestações vencidas e vincendas e dos demais valores efetivamente concedidos, reconhecidos ou recebidos em favor da CONTRATANTE',
+    hipoteses: 'a concessão, revisão ou restabelecimento do benefício, ou o reconhecimento de valores devidos à CONTRATANTE, por decisão administrativa ou judicial, acordo ou qualquer outra forma',
+    apuracao: 'serão considerados os valores efetivamente reconhecidos, concedidos ou pagos em razão da atuação do CONTRATADO',
+    garantia: 'de resultado, de concessão do benefício pretendido ou de acolhimento das teses defendidas',
+    cred: CRED_GEN, subst: false,
+    finalidade: 'propor ação e interpor recursos contra o Instituto Nacional do Seguro Social (INSS) e a União para obtenção de benefício previdenciário',
+    espSug: 'Benefício nº', complSug: ''
+  },
+  civel: {
+    nome: 'Cível e contencioso em geral',
+    objeto: 'a prestação de serviços advocatícios destinados à análise, propositura, defesa e acompanhamento de medidas judiciais e extrajudiciais',
+    servicos: ['análise dos documentos e dos fundamentos da pretensão','elaboração e apresentação de petições, defesas e manifestações','acompanhamento do processo em todas as suas fases e instâncias',SERV_REC,SERV_AUD,'adoção das medidas necessárias à tentativa de composição amigável, quando conveniente aos interesses da CONTRATANTE'].join('\n'),
+    excl: CRIM,
+    proveito: 'o valor efetivamente recebido, reconhecido, economizado ou afastado em benefício da CONTRATANTE',
+    hipoteses: 'qualquer forma de obtenção de proveito econômico pela CONTRATANTE, inclusive por sentença, acórdão, acordo, transação ou composição, judicial ou extrajudicial',
+    apuracao: 'serão considerados os valores efetivamente recebidos, reconhecidos, economizados ou que deixarem de ser exigidos em razão da atuação do CONTRATADO',
+    garantia: 'de resultado, de êxito na pretensão ou de acolhimento das teses defendidas',
+    cred: CRED_GEN, subst: false,
+    finalidade: 'propor ou contestar ações, apresentar defesa e interpor recursos nos processos relacionados ao objeto da contratação',
+    espSug: 'Processo nº', complSug: ''
+  },
+  trab: {
+    nome: 'Trabalhista',
+    objeto: 'a prestação de serviços advocatícios destinados à análise, propositura, defesa e acompanhamento de demanda trabalhista e das medidas extrajudiciais correlatas',
+    servicos: ['análise dos documentos e dos fundamentos da pretensão ou da defesa','elaboração e apresentação de petições, defesas e manifestações','acompanhamento do processo em todas as suas fases e instâncias da Justiça do Trabalho',SERV_REC,'participação em audiências, perícias, reuniões e diligências relacionadas diretamente ao objeto contratado','adoção das medidas necessárias à tentativa de composição amigável, quando conveniente aos interesses da CONTRATANTE'].join('\n'),
+    excl: CRIM,
+    proveito: 'o valor efetivamente recebido, reconhecido, economizado ou afastado em benefício da CONTRATANTE',
+    hipoteses: 'qualquer forma de obtenção de proveito econômico pela CONTRATANTE, inclusive por sentença, acórdão, acordo, transação ou composição, judicial ou extrajudicial',
+    apuracao: 'serão considerados os valores efetivamente recebidos, reconhecidos, economizados ou que deixarem de ser exigidos em razão da atuação do CONTRATADO',
+    garantia: 'de resultado, de êxito na pretensão ou de acolhimento das teses defendidas',
+    cred: CRED_GEN, subst: false,
+    finalidade: 'propor reclamação trabalhista, apresentar defesa e interpor recursos perante a Justiça do Trabalho',
+    espSug: 'Processo nº', complSug: ''
+  },
+  cons: {
+    nome: 'Consultoria e assessoria jurídica',
+    objeto: 'a prestação de serviços advocatícios de consultoria e assessoria jurídica, conforme as demandas apresentadas pela CONTRATANTE',
+    servicos: ['análise de documentos e de situações jurídicas apresentadas pela CONTRATANTE','emissão de pareceres e orientações jurídicas','elaboração e revisão de contratos e demais documentos','atendimento em reuniões e acompanhamento de negociações relacionadas diretamente ao objeto contratado'].join('\n'),
+    excl: CRIM,
+    proveito: '', hipoteses: '', apuracao: '',
+    garantia: 'de resultado ou de acolhimento das teses defendidas',
+    cred: CRED_GEN, subst: false,
+    finalidade: 'representar o outorgante perante quaisquer pessoas físicas ou jurídicas, de direito público ou privado, em assuntos de seu interesse',
+    espSug: '', complSug: ''
+  },
+  outro: {
+    nome: 'Outro (preencher manualmente)',
+    objeto: '', servicos: '', excl: CRIM, proveito: '', hipoteses: '', apuracao: '',
+    garantia: 'de resultado ou de acolhimento das teses defendidas',
+    cred: CRED_GEN, subst: false, finalidade: '', espSug: '', complSug: ''
+  }
+};
+
+/* ---------- Utilidades ---------- */
+const E = s => String(s == null ? '' : s).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+const bd = s => `**${E(s)}**`;
+const fmt = v => { const [i, d] = (Math.round(v * 100) / 100).toFixed(2).split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + d; };
+const parseMoney = s => { const d = String(s || '').replace(/\D/g, ''); return d ? Number(d) / 100 : 0; };
+const parseNum = s => { const n = parseFloat(String(s || '').replace(',', '.')); return isNaN(n) ? 0 : n; };
+const gd = (s, sexo) => { s = String(s || ''); return sexo === 'F' ? s.replace(/o\(a\)/g, 'a').replace(/\(a\)/g, 'a') : s.replace(/o\(a\)/g, 'o').replace(/\(a\)/g, ''); };
+const dataExt = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]} de ${MESES[+m[2] - 1]} de ${m[1]}` : ''; };
+const slug = s => E(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'documento';
+
+const U = ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
+const T = ['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
+const CN = ['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+function ate999(n) {
+  if (n === 0) return ''; if (n === 100) return 'cem';
+  const c = Math.floor(n / 100), r = n % 100, o = [];
+  if (c) o.push(CN[c]);
+  if (r) { if (r < 20) o.push(U[r]); else { const d = Math.floor(r / 10), u = r % 10; o.push(T[d] + (u ? ' e ' + U[u] : '')); } }
+  return o.join(' e ');
+}
+function extenso(n) {
+  n = Math.floor(n); if (n === 0) return 'zero';
+  const G = [['', ''], ['mil', 'mil'], ['milhão', 'milhões'], ['bilhão', 'bilhões']];
+  const arr = []; let r = n; while (r > 0) { arr.push(r % 1000); r = Math.floor(r / 1000); }
+  const parts = [];
+  for (let i = arr.length - 1; i >= 0; i--) {
+    const v = arr[i]; if (!v) continue;
+    let t = (i === 1 && v === 1) ? 'mil' : ate999(v) + (i >= 1 ? ' ' + (v === 1 ? G[i][0] : G[i][1]) : '');
+    parts.push({ t, v });
+  }
+  let out = '';
+  parts.forEach((p, k) => {
+    if (k === 0) out = p.t;
+    else if (k === parts.length - 1 && (p.v < 100 || p.v % 100 === 0)) out += ' e ' + p.t;
+    else out += ' ' + p.t;
+  });
+  return out;
+}
+function extReais(v) {
+  const c = Math.round(v * 100), r = Math.floor(c / 100), cs = c % 100, out = [];
+  if (r > 0) out.push(extenso(r) + (r % 1000000 === 0 && r >= 1000000 ? ' de' : '') + (r === 1 ? ' real' : ' reais'));
+  if (cs > 0) out.push(extenso(cs) + (cs === 1 ? ' centavo' : ' centavos'));
+  return out.join(' e ') || 'zero real';
+}
+const extPct = p => (Number.isInteger(p) && p >= 0 && p < 1000) ? extenso(p) + ' por cento' : '';
+
+function onlyDigits(s) { return String(s || '').replace(/\D/g, ''); }
+function validCPF(s) {
+  const d = onlyDigits(s); if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false;
+  for (let t = 9; t < 11; t++) { let sum = 0; for (let i = 0; i < t; i++) sum += +d[i] * (t + 1 - i); if (((sum * 10) % 11) % 10 !== +d[t]) return false; }
+  return true;
+}
+function validCNPJ(s) {
+  const d = onlyDigits(s); if (d.length !== 14 || /^(\d)\1+$/.test(d)) return false;
+  for (let t = 12; t < 14; t++) { let sum = 0, w = t - 7; for (let i = 0; i < t; i++) { sum += +d[i] * w--; if (w < 2) w = 9; } const r = sum % 11 < 2 ? 0 : 11 - (sum % 11); if (r !== +d[t]) return false; }
+  return true;
+}
+const MASK = {
+  cpf: s => { const d = onlyDigits(s).slice(0, 11); return d.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1-$2'); },
+  cnpj: s => { const d = onlyDigits(s).slice(0, 14); return d.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2'); },
+  cep: s => { const d = onlyDigits(s).slice(0, 8); return d.replace(/^(\d{5})(\d)/, '$1-$2'); },
+  tel: s => { const d = onlyDigits(s).slice(0, 11); if (d.length > 10) return d.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3'); if (d.length > 6) return d.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3'); if (d.length > 2) return d.replace(/^(\d{2})(\d*)/, '($1) $2'); return d; },
+  money: s => { const d = onlyDigits(s).replace(/^0+/, ''); if (!d) return ''; return fmt(Number(d) / 100); },
+  oab: s => { const d = onlyDigits(s).slice(0, 6); return d.replace(/(\d)(?=(\d{3})+$)/g, '$1.'); }
+};
+
+/* ---------- Estado inicial ---------- */
+function novaParte() {
+  return { tipo: 'pf', nome: '', sexo: 'M', nac: 'Brasileiro(a)', ec: '', prof: '', rg: '', cpf: '', cnpj: '',
+    rep: { nome: '', sexo: 'M', nac: '', ec: '', prof: '', cpf: '', qual: 'titular' },
+    cep: '', rua: '', num: '', comp: '', bairro: '', cidade: 'Ponta Grossa', uf: 'PR', email: '', tel: '' };
+}
+const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function estadoInicial() {
+  return {
+    doc: 'contrato',
+    c: novaParte(),
+    serv: { tipo: 'trib', objeto: PRESETS.trib.objeto, servicos: PRESETS.trib.servicos, excl: PRESETS.trib.excl,
+      proveito: PRESETS.trib.proveito, hipoteses: PRESETS.trib.hipoteses, apuracao: PRESETS.trib.apuracao,
+      autos: [{ esp: '', num: '', valor: '' }], compl: '' },
+    hon: { fixo: true, exito: true, mensal: false,
+      fixoValor: '', fixoNat: 'honorários fixos de risco, devidos pela contratação e pelo início da atuação profissional',
+      fixoForma: 'assin', fixoData: '', parcelas: [], nParc: '2', parcInicio: 'assin', parcData: '',
+      exitoPct: '10', exitoTeto: '', exitoDias: '',
+      mensalValor: '', mensalDia: '10', mensalInicio: '', mensalMeses: '',
+      totalManual: '', meio: '', meioDet: '' },
+    opt: { multa: true, multaPct: '50', subst: true, substPct: '50', venc: true, mora: true, moraMulta: '10', moraJuros: '1', moraIndice: 'IPCA',
+      test: false, extenso: false, foro: 'Ponta Grossa, Estado do Paraná', local: 'Ponta Grossa/PR', data: hoje() },
+    p: {
+      dir: 'w', cli: novaParte(), endProf: 'Avenida Visconde de Taunay, 812, sala 03, Ronda, município de Ponta Grossa - PR',
+      outorgados: [
+        { tipo: 'adv', nome: 'Débora Maceno', sexo: 'F', nac: 'Brasileiro(a)', ec: 'casado(a)', oabUf: 'PR', oab: '28.804', cnpj: '' },
+        { tipo: 'adv', nome: 'Eder Shoiti Hashimoto', sexo: 'M', nac: 'Brasileiro(a)', ec: 'casado(a)', oabUf: 'PR', oab: '65.108', cnpj: '' }
+      ],
+      finalidade: PRESETS.trib.finalidade, especiais: true, subst: true, art105: true, local: 'Ponta Grossa/PR', data: hoje()
+    }
+  };
+}
+
+/* ---------- Cálculo dos honorários ---------- */
+function compute(S) {
+  const h = S.hon, o = S.opt;
+  const K = { fixo: h.fixo ? parseMoney(h.fixoValor) : 0, teto: h.exito ? parseMoney(h.exitoTeto) : 0,
+    mensal: h.mensal ? parseMoney(h.mensalValor) : 0, meses: h.mensal ? Math.floor(parseNum(h.mensalMeses)) : 0,
+    pct: h.exito ? parseNum(h.exitoPct) : 0, multaPct: parseNum(o.multaPct), substPct: parseNum(o.substPct) };
+  let auto = null, ok = true, any = false;
+  if (h.fixo) { auto = (auto || 0) + K.fixo; any = true; }
+  if (h.exito) { any = true; if (K.teto > 0) auto = (auto || 0) + K.teto; else ok = false; }
+  if (h.mensal) { any = true; if (K.meses > 0 && K.mensal > 0) auto = (auto || 0) + K.mensal * K.meses; else ok = false; }
+  K.totalAuto = (any && ok) ? auto : null;
+  K.totalManual = parseMoney(h.totalManual);
+  K.total = K.totalAuto != null ? K.totalAuto : (K.totalManual > 0 ? K.totalManual : null);
+  K.usaManual = K.totalAuto == null && K.total != null;
+  K.multa = K.total != null ? Math.round(K.total * K.multaPct) / 100 : null;
+  K.subst = K.total != null ? Math.round(K.total * K.substPct) / 100 : null;
+  K.precisaTotal = (o.multa || (o.subst && h.exito)) && K.totalAuto == null;
+  K.somaParcelas = Math.round((h.parcelas || []).reduce((a, p) => a + parseMoney(p.valor), 0) * 100) / 100;
+  return K;
+}
+
+/* ---------- Texto das partes ---------- */
+function enderecoTxt(p) {
+  const a = [];
+  if (E(p.rua)) a.push(E(p.rua));
+  if (E(p.num)) a.push('nº' + NB + E(p.num));
+  if (E(p.comp)) a.push(E(p.comp));
+  if (E(p.bairro)) a.push('Bairro ' + E(p.bairro));
+  if (E(p.cep)) a.push('CEP ' + E(p.cep));
+  if (E(p.cidade)) a.push(E(p.cidade));
+  if (p.uf) a.push(ESTADOS[p.uf] || p.uf);
+  return a.join(', ');
+}
+function contatosTxt(p) {
+  const a = [];
+  if (E(p.email)) a.push('e-mail ' + bd(p.email));
+  if (E(p.tel)) a.push('telefone/WhatsApp ' + bd(p.tel));
+  return a;
+}
+function parteTxt(p) {
+  if (p.tipo === 'pj') {
+    const r = p.rep, sx = r.sexo, a = [];
+    a.push(`${bd(E(p.nome).toUpperCase())} pessoa jurídica de direito privado, inscrita no CNPJ sob nº${NB}${bd(p.cnpj)}, com sede na ${enderecoTxt(p)}`);
+    if (E(r.nome)) {
+      let rep = `neste ato representada por ${sx === 'F' ? 'sua' : 'seu'} ${gd((E(r.qual) || 'representante legal').toLowerCase(), sx)}, ${bd(E(r.nome).toUpperCase())}`;
+      [r.nac, r.ec, r.prof].forEach(x => { if (E(x)) rep += ', ' + gd(E(x).toLowerCase(), sx); });
+      if (E(r.cpf)) rep += `, inscrit${sx === 'F' ? 'a' : 'o'} no CPF sob nº${NB}${bd(r.cpf)}`;
+      a.push(rep);
+    }
+    return a.concat(contatosTxt(p)).join(', ');
+  }
+  const sx = p.sexo, a = [bd(E(p.nome).toUpperCase())];
+  [p.nac, p.ec, p.prof].forEach(x => { if (E(x)) a.push(gd(E(x).toLowerCase(), sx)); });
+  if (E(p.rg)) a.push(`portador${sx === 'F' ? 'a' : ''} do RG nº${NB}${E(p.rg)}`);
+  a.push(`inscrit${sx === 'F' ? 'a' : 'o'} no CPF sob nº${NB}${bd(p.cpf)}`);
+  const ad = enderecoTxt(p);
+  if (ad) a.push(`residente e domiciliad${sx === 'F' ? 'a' : 'o'} na ${ad}`);
+  return a.concat(contatosTxt(p)).join(', ');
+}
+
+/* concordância de "a CONTRATANTE" quando for pessoa física do sexo masculino */
+function concCtn(m, masc) {
+  if (!masc) return m;
+  const mp = { A: 'O', a: 'o', da: 'do', Da: 'Do', DA: 'DO', pela: 'pelo', Pela: 'Pelo', 'à': 'ao', 'À': 'Ao' };
+  return m.replace(/(^|[^\p{L}])(A|a|da|Da|DA|pela|Pela|à|À) (CONTRATANTE)/gu, (x, pre, art, w) => pre + mp[art] + ' ' + w)
+    .replace(/CONTRATANTE informada/g, 'CONTRATANTE informado').replace(/for convocada/g, 'for convocado');
+}
+function typo(m) { return m.replace(/nº /g, 'nº' + NB).replace(/R\$ /g, 'R$' + NB).replace(/§ /g, '§' + NB).replace(/ ao mês/g, NB + 'ao' + NB + 'mês'); }
+
+/* =====================================================================
+   CONSTRUTOR DO CONTRATO
+   ===================================================================== */
+function buildContrato(S) {
+  const c = S.c, sv = S.serv, h = S.hon, o = S.opt, K = compute(S);
+  const P = PRESETS[sv.tipo] || PRESETS.outro, ref = P.cred, civ = PRESETS.civel;
+  const masc = c.tipo === 'pf' && c.sexo !== 'F';
+  const ex = o.extenso;
+  const mny = v => `**R$${NB}${fmt(v)}**` + (ex ? ` (${extReais(v)})` : '');
+  const mnp = v => `R$${NB}${fmt(v)}`;
+  const pctB = p => `${String(p).replace('.', ',')}%` + (ex && extPct(p) ? ` (${extPct(p)})` : '');
+  const n2 = (n, un, pl) => `${n}` + (ex ? ` (${extenso(n)})` : '') + ' ' + (n === 1 ? un : pl);
+
+  const CL = [];
+  const add = (key, title, items) => CL.push({ key, title, items: items.filter(Boolean) });
+  const I = m => ({ k: 'i', m });
+  const L = (arr, opts) => arr.length ? ({ k: 'l', arr, e: opts && opts.e }) : null;
+
+  /* 1. OBJETO */
+  const autos = (sv.autos || []).filter(a => E(a.num) || E(a.esp));
+  let autosTxt = '';
+  if (autos.length) {
+    let lastEsp = null;
+    const lista = autos.map(a => {
+      const esp = E(a.esp); let t = '';
+      const espNum = /n[º°o]\.?$/i.test(esp);
+      if (esp && esp !== lastEsp) t += esp + ' ';
+      lastEsp = esp || lastEsp;
+      const mostraNum = E(a.num) && !(espNum && t.trim() === esp);
+      t += E(a.num) ? ((espNum && t.trim() === esp) ? bd(a.num) : `nº${NB}${bd(a.num)}`) : '';
+      const v = parseMoney(a.valor);
+      if (v > 0) t += `, no valor indicado de ${mny(v)}`;
+      return t.trim();
+    });
+    const juntar = lista.length > 1 ? lista.slice(0, -1).join(', ') + ', e ' + lista[lista.length - 1] : lista[0];
+    autosTxt = `, ${autos.length === 1 ? 'abrangendo o seguinte feito' : 'abrangendo os seguintes feitos'}: ${juntar}${E(sv.compl) ? ', ' + E(sv.compl) : ''}`;
+  }
+  const servLines = String(sv.servicos || '').split('\n').map(x => E(x).replace(/[;.,]+$/, '')).filter(Boolean).map(x => x.charAt(0).toLowerCase() + x.slice(1));
+  add('objeto', 'DO OBJETO', [
+    I(`O presente contrato tem por objeto ${E(sv.objeto).replace(/[;.,]+$/, '')}${autosTxt}.`),
+    servLines.length ? I('Os serviços compreenderão:') : null, servLines.length ? L(servLines) : null,
+    E(sv.excl) ? I(E(sv.excl)) : null,
+    I(`A atuação profissional constitui obrigação de meio, não havendo garantia ${P.garantia}.`)
+  ]);
+
+  /* 2. HONORÁRIOS */
+  const comp = [];
+  const nat = E(h.fixoNat) || 'honorários fixos';
+  const mPrazo = K.meses > 0 ? `, pelo período de ${n2(K.meses, 'mês', 'meses')}` : ', enquanto vigente este contrato';
+  const exitoDesc = `${bd(pctB(K.pct) + ' do proveito econômico obtido pela CONTRATANTE')}, assim entendido como ${E(sv.proveito || civ.proveito)}${K.teto > 0 ? `, limitados ao valor máximo de ${mny(K.teto)}` : ''}`;
+  if (h.fixo) comp.push({ single: `no valor de ${mny(K.fixo)}, a título de ${nat}`, list: `${mny(K.fixo)}, a título de ${nat}` });
+  if (h.mensal) comp.push({ single: `mensais, no valor de ${mny(K.mensal)}${mPrazo}`, list: `${mny(K.mensal)} mensais, a título de honorários mensais${mPrazo}` });
+  if (h.exito) comp.push({ single: `de êxito correspondentes a ${exitoDesc}`, list: `honorários de êxito correspondentes a ${exitoDesc}` });
+  const it2 = [];
+  if (comp.length === 1) it2.push(I(`Pela prestação dos serviços, a CONTRATANTE pagará ao CONTRATADO honorários advocatícios ${comp[0].single}.`));
+  else { it2.push(I('Pela prestação dos serviços, a CONTRATANTE pagará ao CONTRATADO honorários advocatícios compostos da seguinte forma:')); it2.push(L(comp.map(x => x.list))); }
+  if (K.total != null && ((comp.length >= 2 && !K.usaManual) || K.usaManual)) {
+    if (K.usaManual) it2.push(I(`Para os fins previstos neste contrato, o valor máximo total dos honorários é fixado em ${mny(K.total)}.`));
+    else {
+      const parts = [];
+      if (h.fixo) parts.push(`honorários fixos de ${mnp(K.fixo)}`);
+      if (h.mensal) parts.push(`${K.meses} honorários mensais de ${mnp(K.mensal)}`);
+      if (h.exito) parts.push(`honorários de êxito limitados a ${mnp(K.teto)}`);
+      it2.push(I(`O valor máximo total dos honorários previstos neste contrato será de ${mny(K.total)}, correspondente à soma dos ${parts.join(' com os ')}.`));
+    }
+  }
+  if (h.exito) {
+    it2.push(I(`Os honorários de êxito serão devidos quando ocorrer ${E(sv.hipoteses || civ.hipoteses)}.`));
+    it2.push(I(`Para fins de apuração do proveito econômico, ${E(sv.apuracao || civ.apuracao)}.`));
+  }
+  if (o.subst && h.exito && K.total != null) {
+    it2.push(I(`Na hipótese de adesão da CONTRATANTE a parcelamento administrativo ou judicial relacionado ${ref.obj}, será devido, em substituição ao saldo dos honorários de êxito, o valor correspondente a ${bd(pctB(K.substPct) + ' do valor máximo total contratado')}, equivalente a ${mny(K.subst)}, abatendo-se os valores já pagos a título de honorários${h.fixo ? ' fixos ou de êxito' : ''}.`));
+    it2.push(I(`A adesão a parcelamento não dependerá de autorização do CONTRATADO para produzir os efeitos financeiros previstos nesta cláusula, desde que relacionada ${ref.rel2}.`));
+  }
+  add('hon', 'DOS HONORÁRIOS', it2);
+
+  /* 3. PAGAMENTO E MORA */
+  const it3 = [];
+  if (h.fixo) {
+    const ps = (h.parcelas || []).filter(p => parseMoney(p.valor) > 0);
+    if (h.fixoForma === 'parcelado' && ps.length > 1) {
+      it3.push(I(`Os honorários fixos, no valor total de ${mny(K.fixo)}, serão pagos pela CONTRATANTE da seguinte forma:`));
+      it3.push(L(ps.map(p => `${mny(parseMoney(p.valor))} ${p.assin ? 'na data de assinatura deste contrato' : 'em ' + bd(dataExt(p.data))}`)));
+    } else if (h.fixoForma === 'data' && dataExt(h.fixoData)) {
+      it3.push(I(`Os honorários fixos, no valor total de ${mny(K.fixo)}, serão pagos pela CONTRATANTE em parcela única, em ${bd(dataExt(h.fixoData))}.`));
+    } else {
+      it3.push(I(`Os honorários fixos, no valor total de ${mny(K.fixo)}, serão pagos pela CONTRATANTE em parcela única, na data de assinatura deste contrato.`));
+    }
+  }
+  if (h.mensal) {
+    it3.push(I(`Os honorários mensais serão pagos pela CONTRATANTE até o dia ${bd(parseInt(h.mensalDia) || 10)} de cada mês${dataExt(h.mensalInicio) ? ', a partir de ' + bd(dataExt(h.mensalInicio)) : ', com início no mês subsequente à assinatura deste contrato'}.`));
+  }
+  if (h.exito) {
+    const dias = Math.floor(parseNum(h.exitoDias));
+    it3.push(I(`Os honorários de êxito, correspondentes a ${bd(pctB(K.pct) + ' do proveito econômico obtido pela CONTRATANTE')}${K.teto > 0 ? `, limitados a ${mny(K.teto)}` : ''}, serão apurados e pagos conforme o critério e as condições estabelecidos na Cláusula {{C:hon}} deste contrato, ${dias > 0 ? `no prazo de ${n2(dias, 'dia', 'dias')} contados da definição do proveito econômico obtido` : 'após a definição do proveito econômico obtido'}.`));
+    if (o.subst && K.total != null) it3.push(I(`Na hipótese de adesão a parcelamento, aplicar-se-á o disposto na Cláusula {{C:hon}}, especialmente quanto ao pagamento substitutivo de ${bd(pctB(K.substPct) + ' do valor máximo total dos honorários contratados')}, equivalente a ${mny(K.subst)}, com abatimento dos valores já pagos.`));
+  }
+  const MEIOS = { pix: 'PIX', transf: 'transferência bancária', boleto: 'boleto bancário', cartao: 'cartão', dinheiro: 'dinheiro' };
+  if (MEIOS[h.meio]) it3.push(I(`Os pagamentos serão efetuados por ${MEIOS[h.meio]}${E(h.meioDet) ? ', ' + E(h.meioDet) : ''}.`));
+  if (o.mora) {
+    const mi = [`multa moratória de ${bd(pctB(parseNum(o.moraMulta)))} sobre o valor em atraso`, `juros de mora de ${bd(pctB(parseNum(o.moraJuros)) + ' ao mês')}, calculados proporcionalmente aos dias de atraso`];
+    if (o.moraIndice && o.moraIndice !== 'none') mi.push(`atualização monetária pelo ${bd(o.moraIndice)}, desde o vencimento até o efetivo pagamento`);
+    it3.push(I('O atraso no pagamento de qualquer quantia devida acarretará:')); it3.push(L(mi, { e: true }));
+  }
+  it3.push(I('O inadimplemento autorizará o CONTRATADO a suspender a prática de atos não sujeitos a prazo legal ou judicial imediato, sem prejuízo da cobrança dos valores vencidos e demais medidas cabíveis.'));
+  add('pag', 'DO PAGAMENTO E DA MORA', it3);
+
+  /* 4 a 6 */
+  add('desp', 'DAS DESPESAS E CUSTAS', [
+    I('Correrão por conta da CONTRATANTE todas as custas judiciais, taxas, emolumentos, despesas administrativas, deslocamentos, conduções, diligências, cópias, autenticações, serviços de correspondentes, estadias, viagens, honorários de peritos e demais despesas necessárias ao desenvolvimento dos trabalhos.'),
+    I('A CONTRATANTE deverá antecipar as importâncias solicitadas pelo CONTRATADO para o pagamento das despesas necessárias ao regular andamento das medidas administrativas e judiciais.'),
+    I('Também correrão por conta da CONTRATANTE os honorários de outros advogados eventualmente necessários para acompanhamento de cartas precatórias, diligências em outras comarcas ou atos perante órgãos judiciais e administrativos diversos.'),
+    I('O CONTRATADO poderá realizar pessoalmente tais atos ou substabelecer poderes a outros advogados, com ou sem reserva de poderes, conforme entender necessário à adequada execução dos serviços.')
+  ]);
+  add('obc', 'DAS OBRIGAÇÕES DA CONTRATANTE', [
+    I('São obrigações da CONTRATANTE:'),
+    L(['fornecer documentos, informações e esclarecimentos verdadeiros, completos e em tempo hábil', `comunicar imediatamente qualquer notificação, intimação, cobrança ou contato recebido sobre ${ref.sobre}`, 'comparecer a audiências, reuniões e atos para os quais for convocada', 'pagar pontualmente os honorários, custas e despesas', `não realizar acordo, parcelamento, confissão, pagamento ou qualquer outro ato relacionado ${ref.rel} sem comunicar previamente o CONTRATADO`, 'outorgar procuração com os poderes necessários à execução dos serviços']),
+    I('A omissão, atraso ou inexatidão das informações fornecidas pela CONTRATANTE não responsabilizará o CONTRATADO por prejuízos decorrentes da impossibilidade de adoção tempestiva das medidas cabíveis.')
+  ]);
+  add('obd', 'DAS OBRIGAÇÕES DO CONTRATADO', [
+    I('São obrigações do CONTRATADO:'),
+    L(['prestar os serviços com zelo, diligência e independência técnica', 'manter a CONTRATANTE informada sobre os principais atos e movimentações', 'analisar as medidas administrativas e judiciais juridicamente cabíveis', 'preservar o sigilo profissional sobre as informações recebidas em razão da contratação', 'comunicar à CONTRATANTE os prazos e providências que dependam de sua atuação']),
+    I('A responsabilidade profissional do CONTRATADO limita-se aos atos abrangidos pelo objeto deste contrato e às informações efetivamente disponibilizadas pela CONTRATANTE.')
+  ]);
+
+  /* 7. RESCISÃO */
+  const it7 = [I('O contrato poderá ser rescindido por qualquer das partes, mediante comunicação escrita.')];
+  if (o.multa && K.total != null) {
+    it7.push(I(`Se a rescisão for promovida pela CONTRATANTE sem culpa do CONTRATADO, será devida multa compensatória correspondente a ${bd(pctB(K.multaPct) + ' do valor máximo total dos honorários contratados')}, equivalente a ${mny(K.multa)}, sem prejuízo do pagamento das despesas já realizadas e dos honorários vencidos.`));
+    it7.push(I('A multa prevista no item anterior será devida independentemente da apuração proporcional dos serviços realizados, em razão da natureza estratégica, da reserva profissional e da disponibilidade assumida pelo CONTRATADO.'));
+    it7.push(I('Não será devida a multa quando a rescisão decorrer de comprovada culpa, dolo ou infração contratual grave do CONTRATADO.'));
+  }
+  it7.push(I(h.exito ? 'A renúncia ao mandato ou a rescisão não prejudicará o direito do CONTRATADO aos honorários já vencidos, aos honorários de êxito decorrentes de trabalho realizado e às demais verbas previstas neste instrumento.' : 'A renúncia ao mandato ou a rescisão não prejudicará o direito do CONTRATADO aos honorários já vencidos e às demais verbas previstas neste instrumento.'));
+  add('resc', 'DA RESCISÃO', it7);
+
+  /* 8. VENCIMENTO ANTECIPADO */
+  if (o.venc) add('venc', 'DO VENCIMENTO ANTECIPADO', [
+    I('Considerar-se-á vencido e imediatamente exigível, independentemente de notificação judicial ou extrajudicial, o total dos honorários contratados, observados os limites da Cláusula {{C:hon}}, quando ocorrer:'),
+    L(['o trânsito em julgado de decisão favorável ou parcialmente favorável à CONTRATANTE', `composição amigável, transação, parcelamento ou qualquer acordo relacionado ${ref.rel}`, 'encerramento ou paralisação das medidas por motivo não imputável ao CONTRATADO', 'inadimplemento de qualquer obrigação assumida pela CONTRATANTE', 'não comparecimento da CONTRATANTE a audiência ou ato para o qual tenha sido comunicada', 'descumprimento de acordo ou parcelamento celebrado pela CONTRATANTE', 'contratação de outro profissional para atuar no mesmo objeto, sem prévia quitação dos honorários contratados'])
+  ]);
+
+  /* 9. COMUNICAÇÕES */
+  const zap = E(c.tel), mail = E(c.email);
+  const via = ['no endereço físico constante deste contrato'];
+  if (mail) via.push('pelos endereços eletrônicos indicados no preâmbulo');
+  if (zap) via.push(`por mensagem enviada ao número de WhatsApp da CONTRATANTE: ${bd(zap)}`);
+  const it9 = [I('As comunicações e notificações entre as partes poderão ser realizadas:'), L(via),
+    I('A CONTRATANTE obriga-se a comunicar ao CONTRATADO qualquer alteração de endereço' + (zap ? ', telefone, WhatsApp' : '') + (mail ? (zap ? ' ou e-mail' : ' ou e-mail') : '') + '.'),
+    I('Enquanto não houver comunicação formal da alteração, serão consideradas válidas e eficazes as notificações enviadas aos dados constantes deste contrato.')];
+  if (zap) it9.push(I('As comunicações por WhatsApp serão consideradas recebidas quando houver resposta do destinatário, confirmação de entrega, visualização ou outro elemento que demonstre a disponibilização da mensagem.'));
+  if (zap && mail) it9.push(I('Para comunicações relacionadas a pagamentos, despesas, prazos ou providências urgentes, recomenda-se o envio concomitante por e-mail e WhatsApp, sem prejuízo da validade de qualquer dos meios previstos nesta cláusula.'));
+  add('com', 'DAS COMUNICAÇÕES E NOTIFICAÇÕES', it9);
+
+  /* 10 a 15 */
+  add('conf', 'DA CONFIDENCIALIDADE E PROTEÇÃO DE DADOS', [
+    I('As partes comprometem-se a manter sigilo sobre documentos, informações comerciais, fiscais, estratégicas e pessoais obtidos em razão deste contrato.'),
+    I('O CONTRATADO poderá tratar os dados pessoais fornecidos pela CONTRATANTE na medida necessária à execução dos serviços, ao cumprimento de obrigações profissionais e à defesa dos interesses da CONTRATANTE.'),
+    I('A obrigação de confidencialidade permanecerá vigente mesmo após o encerramento deste contrato, ressalvadas as hipóteses de obrigação legal, determinação judicial ou exercício regular de direitos.')]);
+  add('proc', 'DA PROCURAÇÃO E DO SUBSTABELECIMENTO', [
+    I('A CONTRATANTE compromete-se a outorgar procuração ao CONTRATADO com os poderes necessários à representação administrativa e judicial.'),
+    I('Fica expressamente autorizado o substabelecimento dos poderes recebidos, com ou sem reserva, a outros advogados, sempre que necessário ou conveniente à execução dos serviços.')]);
+  add('excl', 'DA INEXISTÊNCIA DE EXCLUSIVIDADE', [
+    I('Este contrato não impede a CONTRATANTE de contratar outros profissionais para matérias distintas, desde que não haja sobreposição com o objeto deste instrumento sem a prévia quitação dos honorários devidos.')]);
+  add('forca', 'DA FORÇA MAIOR', [
+    I('Nenhuma das partes será responsabilizada pelo descumprimento decorrente de caso fortuito ou força maior, desde que o evento seja comprovado e comunicado à outra parte tão logo possível.'),
+    I('A ocorrência de caso fortuito ou força maior não afasta a obrigação de pagamento de honorários já vencidos nem das despesas já realizadas.')]);
+  add('anex', 'DOS ANEXOS E ADITIVOS', [
+    I('Poderão integrar este contrato, mediante assinatura ou confirmação escrita das partes:'),
+    L(['proposta comercial', 'cronograma de pagamentos', 'procuração', 'relação de documentos', 'aditivos de alteração de escopo, valores, prazos ou condições']),
+    I('Eventual alteração deste contrato somente terá validade se formalizada por escrito.')]);
+  add('foro', 'DO FORO', [
+    I(`Fica eleito o foro da Comarca de ${bd(E(o.foro) || 'Ponta Grossa, Estado do Paraná')}, para dirimir quaisquer dúvidas ou controvérsias decorrentes deste contrato, com renúncia a qualquer outro, por mais privilegiado que seja.`)]);
+
+  /* numeração e resolução de referências */
+  const ord = n => n + 'ª';
+  const num = {}; CL.forEach((cl, i) => num[cl.key] = ord(i + 1));
+  const fin = m => typo(concCtn(m.replace(/\{\{C:(\w+)\}\}/g, (x, k) => num[k] || ''), masc));
+  const blocks = [];
+  blocks.push({ t: 'p', m: '**CONTRATO DE PRESTAÇÃO DE SERVIÇOS ADVOCATÍCIOS**', align: 'l' });
+  blocks.push({ t: 'p', m: 'Pelo presente instrumento particular, de um lado:', align: 'l' });
+  blocks.push({ t: 'p', m: `**CONTRATANTE:** ${parteTxt(c)}`, align: 'j' });
+  blocks.push({ t: 'p', m: 'e, de outro lado:', align: 'l' });
+  blocks.push({ t: 'p', m: WG.contratado, align: 'j' });
+  blocks.push({ t: 'p', m: 'têm entre si justo e contratado o seguinte:', align: 'l' });
+  const letters = 'abcdefghijklmnopqrstuvwxyz';
+  CL.forEach((cl, ci) => {
+    blocks.push({ t: 'p', m: `**CLÁUSULA ${ord(ci + 1)}: ${fin(cl.title)}**`, align: 'l', keepNext: true });
+    let n = 0;
+    cl.items.forEach(it => {
+      if (it.k === 'i') { n++; blocks.push({ t: 'p', m: fin(`${ci + 1}.${n}. ${it.m}`), align: 'j' }); }
+      else it.arr.forEach((m, i) => {
+        const last = i === it.arr.length - 1;
+        const tail = last ? '.' : (it.e && i === it.arr.length - 2 ? '; e' : ';');
+        blocks.push({ t: 'p', m: fin(`${letters[i]}) ${m.replace(/[;.]+$/, '')}${tail}`), align: 'j' });
+      });
+    });
+  });
+  const dateLine = dataExt(o.data) ? `${E(o.local) || 'Ponta Grossa/PR'}, ${dataExt(o.data)}.` : `${E(o.local) || 'Ponta Grossa/PR'}, ____ de __________________ de ${new Date().getFullYear()}.`;
+  blocks.push({ t: 'p', m: o.test ? 'E, por estarem justas e contratadas, as partes assinam o presente instrumento em duas vias de igual teor e forma, juntamente com duas testemunhas.' : 'E, por estarem justas e contratadas, as partes assinam o presente instrumento em duas vias de igual teor e forma.', align: 'j' });
+  blocks.push({ t: 'p', m: `**${dateLine}**`, align: 'l', keepNext: true, after: 30 });
+  const sigC = c.tipo === 'pj'
+    ? [`**${E(c.nome).toUpperCase()}**`, `CNPJ nº${NB}${bd(c.cnpj)}`].concat(E(c.rep.nome) ? [`Representante: ${bd(c.rep.nome)}`] : []).concat(['CONTRATANTE'])
+    : [`**${E(c.nome).toUpperCase()}**`, `CPF nº${NB}${bd(c.cpf)}`, 'CONTRATANTE'];
+  const grp = lines => ({ t: 'group', blocks: [{ t: 'p', m: '______________________________________', align: 'l', after: 2, keepNext: true }].concat(lines.map((m, i) => ({ t: 'p', m, align: 'l', after: i === lines.length - 1 ? 30 : 0, keepNext: i < lines.length - 1 }))) });
+  blocks.push(grp(sigC));
+  blocks.push(grp([`**${WG.assinatura[0]}**`, WG.assinatura[1], 'CONTRATADO']));
+  if (o.test) [1, 2].forEach(i => blocks.push({ t: 'group', blocks: [
+    { t: 'p', m: `**Testemunha${NB}${i}**`, align: 'l', after: 0, keepNext: true },
+    { t: 'p', m: 'Nome: ________________________________________', align: 'l', after: 0, keepNext: true },
+    { t: 'p', m: 'CPF: __________________________________________', align: 'l', after: 24 }] }));
+  return { kind: 'contrato', font: 'Aptos', pdf: { size: 11.5, lhr: 1.43, mx: 85, mt: 71, mb: 71, after: 8, firstMt: 128, firstMb: 100 }, docx: { size: 12, mt: 1418, mb: 1418, ml: 1701, mr: 1701, line: 276, after: 160 },
+    title: 'Contrato de Prestação de Serviços Advocatícios', file: 'Contrato_' + slug(c.nome), blocks: blocks.map(normBlock(fin)) };
+}
+/* aplica tipografia aos textos de blocos que ainda não passaram por fin() */
+function normBlock(fin) {
+  const f = b => {
+    if (b.t === 'p') return Object.assign({}, b, { m: typo(b.m) });
+    if (b.t === 'group') return Object.assign({}, b, { blocks: b.blocks.map(f) });
+    return b;
+  };
+  return f;
+}
+
+/* =====================================================================
+   CONSTRUTOR DA PROCURAÇÃO
+   ===================================================================== */
+function buildProc(S) {
+  const p = S.p, o = p.cli;
+  const cliMode = p.dir === 'c';
+  const dtxt = dataExt(p.data) ? `${E(p.local) || 'Ponta Grossa/PR'}, ${dataExt(p.data)}.` : `${E(p.local) || 'Ponta Grossa/PR'}, ____ de __________________ de ${new Date().getFullYear()}.`;
+  const boxes = [];
+  const fem = cliMode ? (o.tipo === 'pj' || o.sexo === 'F') : false;
+  const art = fem ? 'a' : 'o';
+
+  /* outorgante */
+  let outorgante, sigLines;
+  if (cliMode) {
+    outorgante = parteTxt(o) + ',';
+    sigLines = o.tipo === 'pj'
+      ? [`**${E(o.nome).toUpperCase()}**`, `CNPJ nº${NB}${E(o.cnpj)}`].concat(E(o.rep.nome) ? [`Representante: ${E(o.rep.nome)}`] : [])
+      : [`**${E(o.nome).toUpperCase()}**`, `CPF nº${NB}${E(o.cpf)}`];
+  } else { outorgante = WG.outorgante; sigLines = [`**${WG.assinatura[0]}**`]; }
+
+  /* outorgados */
+  let outorgado, labelOut;
+  if (cliMode) { outorgado = WG.outorgado; labelOut = 'OUTORGADO'; }
+  else {
+    const L = p.outorgados.filter(x => E(x.nome));
+    const todosF = L.length > 0 && L.every(x => x.sexo === 'F' || x.tipo === 'soc');
+    const plural = L.length > 1;
+    labelOut = plural ? (todosF ? 'OUTORGADAS' : 'OUTORGADOS') : (L[0] && (L[0].sexo === 'F' || L[0].tipo === 'soc') ? 'OUTORGADA' : 'OUTORGADO');
+    const parts = L.map(x => {
+      const sx = x.sexo;
+      if (x.tipo === 'soc') return `${bd(E(x.nome).toUpperCase())}, sociedade de advogados inscrita na OAB/${x.oabUf || 'PR'} sob nº${NB}${E(x.oab)}${E(x.cnpj) ? ` e no CNPJ sob nº${NB}${E(x.cnpj)}` : ''}`;
+      const a = [bd(E(x.nome).toUpperCase())];
+      if (E(x.nac)) a.push(gd(E(x.nac).toLowerCase(), sx));
+      if (E(x.ec)) a.push(gd(E(x.ec).toLowerCase(), sx));
+      return a.join(', ') + `, advogad${sx === 'F' ? 'a' : 'o'} inscrit${sx === 'F' ? 'a' : 'o'} na OAB/${x.oabUf || 'PR'} sob nº${NB}${E(x.oab)}`;
+    });
+    const lista = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' e ' + parts[parts.length - 1] : (parts[0] || '');
+    const amb = L.length === 2 ? (todosF ? 'ambas' : 'ambos') : (L.length > 2 ? (todosF ? 'todas' : 'todos') : '');
+    const aosq = plural ? (todosF ? 'às quais' : 'aos quais') : (todosF ? 'à qual' : 'ao qual');
+    outorgado = `${lista}, ${amb ? amb + ' ' : ''}com escritório profissional localizado na ${E(p.endProf)}, onde ${plural ? 'recebem' : 'recebe'} avisos e intimações, ${aosq} confere os seguintes,`;
+  }
+
+  /* poderes */
+  const art105 = p.art105 ? ', **salvo para intimações na fase de cumprimento de sentença, nos termos do § 4º do artigo 105 do CPC/2015**,' : ',';
+  const esp = p.especiais ? ' confessar, transigir, desistir em juízo ou fora dele, renunciar, remir, adjudicar em hasta pública, mover quaisquer processos administrativos, receber, levantar quantia e dar quitação,' : '';
+  const sub = p.subst ? ' substabelecer com ou sem reserva de poderes em conjunto ou separadamente,' : '';
+  const fim = E(p.finalidade).replace(/[.;,]+$/, '').toUpperCase();
+  const poderes = typo(`Para representar ${art} outorgante em qualquer juízo ou instância, perante quaisquer pessoas físicas ou jurídicas, de direito público ou privado, como também instituições bancárias e similares, mais os contidos na cláusula ad judicia et extra para o foro em geral, e para propor ou contestar qualquer ação,${esp}${sub} mais os necessários para o bom e fiel cumprimento deste mandato como se aqui enumerados fossem${art105} e especialmente para ${fim}.`).replace(/,,/g, ',');
+
+  const blocks = [
+    { t: 'p', m: '**PROCURAÇÃO**', align: 'c', size: 26, ul: true, after: 26 },
+    { t: 'box', label: 'OUTORGANTE', paras: [{ m: typo(outorgante), align: 'j' }] }, { t: 'gap', h: 18 },
+    { t: 'box', label: labelOut, paras: [{ m: typo(outorgado), align: 'j' }] }, { t: 'gap', h: 18 },
+    { t: 'box', label: 'PODERES', paras: [{ m: poderes, align: 'j' }] }, { t: 'gap', h: 18 },
+    { t: 'box', label: '', paras: [{ m: dtxt, align: 'l', after: 22 }, { m: '______________________________________', align: 'l', after: 0 }].concat(sigLines.map(m => ({ m: typo(m), align: 'l', after: 0 }))) }
+  ];
+  const nomeArq = cliMode ? E(o.nome) : (p.outorgados[0] ? E(p.outorgados[0].nome) : '');
+  return { kind: 'proc', font: 'Arial', pdf: { size: 11, lhr: 1.3, mx: 57, mt: 62, mb: 57, after: 0, firstMt: 122, firstMb: 100 }, docx: { size: 11, mt: 1134, mb: 1134, ml: 1134, mr: 1134, line: 264, after: 0 },
+    title: 'Procuração', file: 'Procuracao_' + slug(nomeArq), blocks };
+}
+
+/* =====================================================================
+   MARCAÇÃO: **negrito**
+   ===================================================================== */
+function runs(m, allBold) {
+  const out = []; String(m).split('**').forEach((t, i) => { if (t) out.push({ t, b: allBold || i % 2 === 1 }); });
+  return out;
+}
+
+/* =====================================================================
+   PDF (texto real, fontes padrão Helvetica)
+   ===================================================================== */
+const HW = { r: [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 761, 556, 556, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 556, 611, 556, 556, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 556, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500], b: [278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 556, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 556, 611, 556, 556, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 556, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556] };
+const CP = { '€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'\u2014':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159 };
+function enc(ch) { const c = ch.charCodeAt(0); if (c < 256 && !(c >= 128 && c < 160)) return c; return CP[ch] || 63; }
+function cw(ch, b) { const c = enc(ch); return c < 32 ? 0 : (b ? HW.b : HW.r)[c - 32] / 1000; }
+function pesc(s) { let o = ''; for (const ch of s) { const c = enc(ch); o += (c === 40 || c === 41 || c === 92) ? '\\' + String.fromCharCode(c) : String.fromCharCode(c); } return o; }
+
+function quebrar(m, width, size, allBold) {
+  /* tokens: palavras formadas por fragmentos (texto, negrito) */
+  const toks = []; let cur = null;
+  runs(m, allBold).forEach(r => {
+    for (const ch of r.t) {
+      if (ch === ' ') { cur = null; continue; }
+      if (!cur) { cur = { f: [], w: 0 }; toks.push(cur); }
+      const last = cur.f[cur.f.length - 1];
+      if (last && last.b === r.b) last.t += ch; else cur.f.push({ t: ch, b: r.b });
+      cur.w += cw(ch, r.b) * size;
+    }
+  });
+  const sp = 0.278 * size, lines = []; let line = null;
+  const push = () => { if (line) lines.push(line); line = null; };
+  toks.forEach(t => {
+    if (t.w > width) { /* palavra maior que a linha: quebra por caractere */
+      push(); let acc = { toks: [], w: 0, sp: 0 }, f = [], w = 0;
+      t.f.forEach(fr => { for (const ch of fr.t) { const x = cw(ch, fr.b) * size; if (w + x > width) { lines.push({ toks: [{ f, w }], w, sp: 0 }); f = []; w = 0; } const l = f[f.length - 1]; if (l && l.b === fr.b) l.t += ch; else f.push({ t: ch, b: fr.b }); w += x; } });
+      line = { toks: [{ f, w }], w, sp: 0 }; return;
+    }
+    if (!line) { line = { toks: [t], w: t.w, sp: 0 }; return; }
+    if (line.w + sp + t.w <= width + 0.01) { line.toks.push(t); line.w += sp + t.w; line.sp++; }
+    else { push(); line = { toks: [t], w: t.w, sp: 0 }; }
+  });
+  push();
+  return lines;
+}
+function segmentos(line) {
+  const segs = [];
+  const add = (t, b) => { const l = segs[segs.length - 1]; if (l && l.b === b) l.t += t; else segs.push({ t, b }); };
+  line.toks.forEach((tk, i) => {
+    if (i > 0) add(' ', segs.length ? segs[segs.length - 1].b : false);
+    tk.f.forEach(fr => add(fr.t, fr.b));
+  });
+  return segs;
+}
+
+function makePDF1(doc, f, c) {
+  c = c || {};
+  const o = Object.assign({}, doc.pdf, { size: doc.pdf.size * f * (c.sz || 1), lhr: c.lhr || doc.pdf.lhr, af: c.af || 1 }), W = 595.28, H = 841.89;
+  const af = p => (p.after != null ? p.after : o.after) * o.af; let maxY = H - o.firstMb;
+  const pages = [[]]; let y = o.firstMt, pg = pages[0];
+  const newPage = () => { pg = []; pages.push(pg); y = o.mt; maxY = H - o.mb; };
+  const f2 = n => n.toFixed(2);
+
+  function layoutP(p, x0, width) {
+    const size = p.size ? p.size * f : o.size, lh = size * o.lhr;
+    const lines = quebrar(p.m, width, size, p.bold);
+    return { p, lines, size, lh, x0, width, h: lines.length * lh };
+  }
+  function drawLines(L, from, to) {
+    for (let i = from; i < to; i++) {
+      const ln = L.lines[i], segs = segmentos(ln), last = i === L.lines.length - 1;
+      let x = L.x0, tw = 0;
+      const al = L.p.align || 'j';
+      if (al === 'j' && !last && ln.sp > 0) tw = (L.width - ln.w) / ln.sp;
+      else if (al === 'c') x = L.x0 + (L.width - ln.w) / 2;
+      const base = y + (i - from) * L.lh + L.lh / 2 + L.size * 0.33;
+      pg.push(`BT ${f2(x)} ${f2(H - base)} Td ${tw.toFixed(3)} Tw ` + segs.map(s => `/${s.b ? 'F2' : 'F1'} ${L.size} Tf (${pesc(s.t)}) Tj`).join(' ') + ' ET');
+      if (L.p.ul) pg.push(`q 1 w ${f2(x)} ${f2(H - base + 0 - L.size * 0.12)} m ${f2(x + ln.w)} ${f2(H - base - L.size * 0.12)} l S Q`);
+    }
+  }
+  function placeP(L, keepMin) {
+    /* coloca parágrafo com controle de viúvas/órfãs */
+    const n = L.lines.length;
+    let avail = Math.floor((maxY - y + 0.01) / L.lh);
+    if (avail >= n) { drawLines(L, 0, n); y += L.h; }
+    else {
+      let take = avail;
+      if (n - take < 2) take = n - 2;
+      if (take < 2 || keepMin) { newPage(); avail = Math.floor((maxY - y) / L.lh); if (avail >= n) { drawLines(L, 0, n); y += L.h; } else { drawLines(L, 0, avail); y += avail * L.lh; newPage(); drawLines(L, avail, n); y += (n - avail) * L.lh; } }
+      else { drawLines(L, 0, take); y += take * L.lh; newPage(); drawLines(L, take, n); y += (n - take) * L.lh; }
+    }
+    y += af(L.p);
+  }
+  const W0 = W - 2 * o.mx;
+  const flat = [];
+  doc.blocks.forEach(b => flat.push(b));
+
+  for (let bi = 0; bi < flat.length; bi++) {
+    const b = flat[bi];
+    if (b.t === 'gap') { y += b.h * f; continue; }
+    if (b.t === 'p') {
+      const L = layoutP(b, o.mx, W0);
+      if (b.keepNext) {
+        const nx = flat[bi + 1]; let need = L.h;
+        if (nx && nx.t === 'p') { const N = layoutP(nx, o.mx, W0); need += (af(b)) + Math.min(2, N.lines.length) * N.lh; }
+        if (y + need > maxY + 0.01) newPage();
+      }
+      placeP(L); continue;
+    }
+    if (b.t === 'group') {
+      const Ls = b.blocks.map(x => layoutP(x, o.mx, W0));
+      const tot = Ls.reduce((a, L) => a + L.h + (af(L.p)), 0);
+      if (y + tot > maxY && y > o.mt + 1) newPage();
+      Ls.forEach(L => { drawLines(L, 0, L.lines.length); y += L.h + (af(L.p)); });
+      continue;
+    }
+    if (b.t === 'box') {
+      const pad = 6, labW = b.label ? 112 : 0, size = o.size, lh = size * o.lhr;
+      const tw = W0 - 2 * pad - labW;
+      const Ls = b.paras.map(pp => layoutP(Object.assign({ align: 'j' }, pp), o.mx + pad + labW, tw));
+      const inner = Ls.reduce((a, L) => a + L.h + (L.p.after || 0), 0);
+      const h = inner + 2 * pad + 2;
+      if (y + h > maxY && y > o.mt + 1) newPage();
+      pg.push(`q 0.75 w ${f2(o.mx)} ${f2(H - y - h)} ${f2(W0)} ${f2(h)} re S Q`);
+      let yy = y + pad + 1;
+      if (b.label) {
+        const base = yy + lh / 2 + size * 0.33, lw = [...b.label].reduce((a, ch) => a + cw(ch, true) * size, 0);
+        pg.push(`BT ${f2(o.mx + pad)} ${f2(H - base)} Td 0 Tw /F2 ${size} Tf (${pesc(b.label + ':')}) Tj ET`);
+        pg.push(`q 0.8 w ${f2(o.mx + pad)} ${f2(H - base - 1.6)} m ${f2(o.mx + pad + lw)} ${f2(H - base - 1.6)} l S Q`);
+      }
+      const save = y; y = yy;
+      Ls.forEach(L => { drawLines(L, 0, L.lines.length); y += L.h + (L.p.after || 0); });
+      y = save + h; continue;
+    }
+  }
+
+  /* papel timbrado: so na primeira pagina */
+  (function () {
+    const p0 = pages[0], fl = f2;
+    const wd = (str, sz, tc) => [...str].reduce((a, ch) => a + cw(ch, false) * sz + (tc || 0), 0);
+    const T = (x, yt, sz, str, col, tc) => p0.push(`BT ${col} rg ${tc || 0} Tc ${fl(x)} ${fl(H - yt)} Td 0 Tw /F1 ${sz} Tf (${pesc(str)}) Tj ET`);
+    const xl = 85, xr = W - 85;
+    const n1 = 'Walfrido Gonçalves Filho', n2 = 'Advogado  ·  OAB/PR 62.750';
+    T(xr - wd(n1, 18, 0.7), 58, 18, n1, '0.17 0.22 0.30', 0.7);
+    T(xr - wd(n2, 10.5, 0.5), 75, 10.5, n2, '0.38 0.42 0.48', 0.5);
+    p0.push(`q 0.5 w 0.62 0.66 0.72 RG ${fl(xl)} ${fl(H - 88)} m ${fl(xr)} ${fl(H - 88)} l S Q`);
+    p0.push(`q 1.4 w 0.17 0.22 0.30 RG ${fl(xr - 46)} ${fl(H - 88)} m ${fl(xr)} ${fl(H - 88)} l S Q`);
+    const l1 = 'Ponta Grossa/PR  ·  Rua Frederico Balhs nº 123  ·  CEP 84010-560';
+    const l2 = '(42) 3225-8873  ·  (42) 9 9916-7445';
+    const em = 'walfrido@walfrido.adv.br';
+    p0.push(`q 0.5 w 0.62 0.66 0.72 RG ${fl(xl)} ${fl(H - 770)} m ${fl(xr)} ${fl(H - 770)} l S Q`);
+    T((W - wd(l1, 9, 0.2)) / 2, 786, 9, l1, '0.30 0.34 0.40', 0.2);
+    T((W - wd(l2, 9, 0.2)) / 2, 799, 9, l2, '0.30 0.34 0.40', 0.2);
+    T((W - wd(em, 9.5, 0.2)) / 2, 813, 9.5, em, '0.17 0.33 0.58', 0.2);
+  })();
+
+  /* montagem do arquivo */
+  const objs = []; const add = s => { objs.push(s); return objs.length; };
+  add('<< /Type /Catalog /Pages 2 0 R >>');
+  add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  add(`<< /Title (${pesc(doc.title)}) /Author (Walfrido Gonçalves Filho) /Creator (Gerador de Contratos e Procurações) >>`);
+  const kids = [];
+  pages.forEach(content => {
+    const stream = content.join('\n');
+    const cid = objs.length + 2;
+    const pid = add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`);
+    kids.push(pid + ' 0 R');
+    add(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  let out = '%PDF-1.4\n%âãÏÓ\n'; const offs = [];
+  objs.forEach((s, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${s}\nendobj\n`; });
+  const xr = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(x => String(x).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const u = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) u[i] = out.charCodeAt(i) & 255;
+  u.pages = pages.length; u.lastH = y - o.mt;
+  return u;
+}
+/* procuracao: reduz fonte e espacos ate caber em uma unica pagina */
+function fitProc(doc) {
+  const fs = [1, 0.96, 0.92, 0.88, 0.84, 0.8];
+  for (const f of fs) { const u = makePDF1(doc, f); if (u.pages === 1) return { f, u }; }
+  return { f: 0.8, u: makePDF1(doc, 0.8) };
+}
+/* contrato: se so sobrar pouco conteudo (ex.: uma assinatura) na ultima pagina, compacta levemente o espacamento */
+const NIVEIS = [{ lhr: 0, af: 1, sz: 1 }, { lhr: 1.40, af: 0.85, sz: 1 }, { lhr: 1.37, af: 0.7, sz: 0.985 }, { lhr: 1.34, af: 0.6, sz: 0.97 }];
+function fitContrato(doc) {
+  const base = makePDF1(doc, 1, NIVEIS[0]);
+  if (base.pages > 1 && base.lastH < 0.4 * (841.89 - doc.pdf.mt - doc.pdf.mb)) {
+    for (let i = 1; i < NIVEIS.length; i++) { const u = makePDF1(doc, 1, NIVEIS[i]); if (u.pages < base.pages) return { u, n: NIVEIS[i] }; }
+  }
+  return { u: base, n: NIVEIS[0] };
+}
+function makePDF(doc) { return doc.kind === 'proc' ? fitProc(doc).u : fitContrato(doc).u; }
+
+/* =====================================================================
+   DOCX (arquivo Word real, sem dependências)
+   ===================================================================== */
+function xesc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function crc32(buf) {
+  if (!crc32.t) { crc32.t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; crc32.t[n] = c >>> 0; } }
+  let crc = -1; for (let i = 0; i < buf.length; i++) crc = crc32.t[(crc ^ buf[i]) & 255] ^ (crc >>> 8); return (crc ^ -1) >>> 0;
+}
+function zip(files) {
+  const te = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const u16 = n => [n & 255, (n >> 8) & 255], u32 = n => [n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >>> 24) & 255];
+  files.forEach(f => {
+    const nb = te.encode(f.name), crc = crc32(f.data), len = f.data.length;
+    const lh = new Uint8Array([...u32(0x04034b50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(len), ...u32(len), ...u16(nb.length), ...u16(0)]);
+    parts.push(lh, nb, f.data); cen.push({ nb, crc, len, off }); off += lh.length + nb.length + len;
+  });
+  let cs = 0;
+  cen.forEach(c => {
+    const h = new Uint8Array([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c.crc), ...u32(c.len), ...u32(c.len), ...u16(c.nb.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(c.off)]);
+    parts.push(h, c.nb); cs += h.length + c.nb.length;
+  });
+  parts.push(new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(cen.length), ...u16(cen.length), ...u32(cs), ...u32(off), ...u16(0)]));
+  const tot = parts.reduce((a, p) => a + p.length, 0), out = new Uint8Array(tot); let k = 0; parts.forEach(p => { out.set(p, k); k += p.length; });
+  return out;
+}
+function makeDOCX(doc) {
+  const d = doc.docx, font = doc.font;
+  const f = doc.kind === 'proc' ? Math.min(1, fitProc(doc).f * 0.97) : 1;
+  const NV = doc.kind === 'proc' ? { lhr: 0, af: 1, sz: 1 } : fitContrato(doc).n;
+  const lr = NV.lhr ? NV.lhr / doc.pdf.lhr : 1, lineV = Math.round(d.line * lr);
+  const dsz = Math.round(d.size * f * NV.sz * 2);
+  const run = (r, extra) => `<w:r><w:rPr>${r.b ? '<w:b/>' : ''}${extra && extra.sz ? `<w:sz w:val="${extra.sz}"/><w:szCs w:val="${extra.sz}"/>` : ''}${extra && extra.ul ? '<w:u w:val="single"/>' : ''}</w:rPr><w:t xml:space="preserve">${xesc(r.t)}</w:t></w:r>`;
+  const jc = a => a === 'j' ? 'both' : a === 'c' ? 'center' : 'left';
+  const para = (b, keep) => {
+    const after = (b.after != null ? b.after : (doc.pdf.after || 0)) * NV.af;
+    const sp = `<w:spacing w:before="0" w:after="${Math.round(after * 20)}" w:line="${lineV}" w:lineRule="auto"/>`;
+    return `<w:p><w:pPr>${(b.keepNext || keep) ? '<w:keepNext/>' : ''}<w:keepLines/>${sp}<w:jc w:val="${jc(b.align || 'j')}"/></w:pPr>${runs(b.m, b.bold).map(r => run(r, { sz: b.size ? Math.round(b.size * f * 2) : 0, ul: b.ul })).join('')}</w:p>`;
+  };
+  const textW = 11906 - d.ml - d.mr;
+  const brd = '<w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>';
+  const body = [];
+  doc.blocks.forEach(b => {
+    if (b.t === 'p') body.push(para(b));
+    else if (b.t === 'group') b.blocks.forEach((x, i) => body.push(para(x, i < b.blocks.length - 1)));
+    else if (b.t === 'gap') body.push(`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${Math.round(b.h * f * 20)}" w:lineRule="exact"/></w:pPr></w:p>`);
+    else if (b.t === 'box') {
+      const labW = b.label ? 2000 : 0, mid = textW - labW;
+      const cell = (w, inner) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/></w:tcPr>${inner}</w:tc>`;
+      const pp = b.paras.map(x => para(Object.assign({}, x, { after: x.after || 0 }))).join('');
+      const lab = b.label ? cell(labW, `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${d.line}" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:b/><w:u w:val="single"/></w:rPr><w:t>${xesc(b.label)}</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>:</w:t></w:r></w:p>`) : '';
+      body.push(`<w:tbl><w:tblPr><w:tblW w:w="${textW}" w:type="dxa"/><w:tblInd w:w="0" w:type="dxa"/><w:tblBorders>${brd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="110" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="110" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${b.label ? `<w:gridCol w:w="${labW}"/>` : ''}<w:gridCol w:w="${mid}"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${lab}${cell(mid, pp)}</w:tr></w:tbl>`);
+    }
+  });
+  const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${body.join('')}<w:sectPr><w:headerReference w:type="first" r:id="rId2"/><w:footerReference w:type="first" r:id="rId3"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="${d.mt}" w:right="${d.mr}" w:bottom="${d.mb}" w:left="${d.ml}" w:header="709" w:footer="709" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}" w:eastAsia="${font}"/><w:sz w:val="${dsz}"/><w:szCs w:val="${dsz}"/><w:lang w:val="pt-BR" w:eastAsia="pt-BR" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:widowControl/><w:spacing w:after="0" w:line="${d.line}" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/></w:tblPr></w:style></w:styles>`;
+  const ct = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`;
+  const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  const drels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>`;
+  const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  const rp = (t, f, sz, col) => `<w:r><w:rPr><w:rFonts w:ascii="${f}" w:hAnsi="${f}" w:cs="${f}"/>${col ? `<w:color w:val="${col}"/>` : ''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${xesc(t)}</w:t></w:r>`;
+  const pp = (jc, inner, ppr) => `<w:p><w:pPr>${ppr && ppr.b || ''}<w:spacing w:before="0" w:after="40" w:line="300" w:lineRule="auto"/>${ppr && ppr.i || ''}<w:jc w:val="${jc}"/></w:pPr>${inner}</w:p>`;
+  const rs = (t, f, sz, col, sp) => `<w:r><w:rPr><w:rFonts w:ascii="${f}" w:hAnsi="${f}" w:cs="${f}"/><w:color w:val="${col}"/><w:spacing w:val="${sp}"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${xesc(t)}</w:t></w:r>`;
+  const header = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr ${NS}>${pp('right', rs('Walfrido Gonçalves Filho', 'Century Gothic', 36, '2B3849', 14))}${pp('right', rs('Advogado  ·  OAB/PR 62.750', 'Century Gothic', 21, '616B7A', 10), { b: '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="7" w:color="9EA8B8"/></w:pBdr>' })}${pp('left', '')}</w:hdr>`;
+  const footer = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ${NS}>${pp('center', rs('Ponta Grossa/PR  ·  Rua Frederico Balhs nº 123  ·  CEP 84010-560', 'Calibri', 18, '4D5766', 4), { b: '<w:pBdr><w:top w:val="single" w:sz="4" w:space="7" w:color="9EA8B8"/></w:pBdr>' })}${pp('center', rs('(42) 3225-8873  ·  (42) 9 9916-7445', 'Calibri', 18, '4D5766', 4))}${pp('center', rs('walfrido@walfrido.adv.br', 'Calibri', 19, '2C5594', 4))}</w:ftr>`;
+  const te = new TextEncoder();
+  return zip([{ name: 'word/header1.xml', data: te.encode(header) }, { name: 'word/footer1.xml', data: te.encode(footer) }, { name: '[Content_Types].xml', data: te.encode(ct) }, { name: '_rels/.rels', data: te.encode(rels) }, { name: 'word/document.xml', data: te.encode(docXml) }, { name: 'word/styles.xml', data: te.encode(styles) }, { name: 'word/_rels/document.xml.rels', data: te.encode(drels) }]);
+}
+
+/* =====================================================================
+   PRÉVIA EM HTML
+   ===================================================================== */
+function previewHTML(doc) {
+  const h = x => xesc(x);
+  const spans = (m, allBold) => runs(m, allBold).map(r => r.b ? `<b>${h(r.t)}</b>` : h(r.t)).join('');
+  const pHTML = b => `<p class="pv-p" style="text-align:${b.align === 'j' || !b.align ? 'justify' : b.align === 'c' ? 'center' : 'left'};${b.size ? `font-size:${b.size}pt;` : ''}${b.ul ? 'text-decoration:underline;' : ''}margin:0 0 ${b.after != null ? b.after : (doc.pdf.after || 0)}pt">${spans(b.m, b.bold)}</p>`;
+  const inner = doc.blocks.map(b => {
+    if (b.t === 'p') return pHTML(b);
+    if (b.t === 'group') return b.blocks.map(pHTML).join('');
+    if (b.t === 'gap') return `<div style="height:${b.h}pt"></div>`;
+    if (b.t === 'box') return `<div class="pv-box">${b.label ? `<div class="pv-lab"><b><u>${h(b.label)}</u>:</b></div>` : ''}<div>${b.paras.map(pHTML).join('')}</div></div>`;
+    return '';
+  }).join('');
+  const hd = `<div class="pv-hd"><div class="n1">Walfrido Gonçalves Filho</div><div class="n2">Advogado  ·  OAB/PR 62.750</div></div>`;
+  const ft = `<div class="pv-ft">Ponta Grossa/PR  ·  Rua Frederico Balhs nº 123  ·  CEP 84010-560<br>(42) 3225-8873  ·  (42) 9 9916-7445<br><span>walfrido@walfrido.adv.br</span></div>`;
+  return `<div class="pv-page pv-${doc.kind}">${hd}${inner}${ft}</div>`;
+}
+
+const GER = { estadoInicial, novaParte, compute, buildContrato, buildProc, makePDF, makeDOCX, previewHTML, PRESETS, MASK, validCPF, validCNPJ, parseMoney, parseNum, fmt, extReais, extenso, E, dataExt, ESTADOS, WG };
+if (typeof window !== 'undefined') window.GER = GER;
+if (typeof module !== 'undefined') module.exports = GER;
+</script>
+<script>'use strict';
+/* =====================================================================
+   INTERFACE (mobile first)
+   ===================================================================== */
+(function () {
+  const G = window.GER, P = G.PRESETS;
+  const KEY = 'gcp_walfrido_v3';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const get = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o);
+  const set = (o, p, v) => { const ks = p.split('.'); let a = o; ks.slice(0, -1).forEach(k => a = a[k]); a[ks[ks.length - 1]] = v; };
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const merge = (def, sv) => { if (Array.isArray(def)) return Array.isArray(sv) ? sv : def; if (def && typeof def === 'object') { const o = {}; Object.keys(def).forEach(k => o[k] = merge(def[k], sv && sv[k] !== undefined ? sv[k] : undefined)); return o; } return sv === undefined ? def : sv; };
+
+  let S;
+  try { S = merge(G.estadoInicial(), JSON.parse(localStorage.getItem(KEY) || 'null') || undefined); } catch (e) { S = G.estadoInicial(); }
+  let LAST = null, saveT = null;
+  const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 300); };
+
+  /* ---------- geradores de campos ---------- */
+  const F = (label, path, o = {}) => `<label class="fld ${o.cls || ''}"><span>${label}</span><input data-b="${path}" type="${o.type || 'text'}"${o.im ? ` inputmode="${o.im}"` : ''}${o.m ? ` data-m="${o.m}"` : ''}${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}${o.list ? ` list="${o.list}"` : ''} autocomplete="${o.ac || 'off'}" autocapitalize="${o.cap || 'sentences'}"></label>`;
+  const MN = (label, path, o = {}) => `<label class="fld ${o.cls || ''}"><span>${label}</span><div class="money"><i>R$</i><input data-b="${path}" data-m="money" inputmode="numeric" placeholder="0,00" autocomplete="off"></div></label>`;
+  const PC = (label, path, o = {}) => `<label class="fld ${o.cls || ''}"><span>${label}</span><div class="money"><input data-b="${path}" data-m="dec" inputmode="decimal" placeholder="0" autocomplete="off"><i class="suf">${o.suf || '%'}</i></div></label>`;
+  const SEL = (label, path, opts, o = {}) => `<label class="fld ${o.cls || ''}"><span>${label}</span><select data-b="${path}">${opts.map(x => `<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('')}</select></label>`;
+  const TA = (label, path, rows = 3, hint = '') => `<label class="fld"><span>${label}</span><textarea data-b="${path}" rows="${rows}"></textarea>${hint ? `<small>${hint}</small>` : ''}</label>`;
+  const CHK = (label, path, sub = '') => `<label class="chk"><input type="checkbox" data-b="${path}"><b></b><span>${label}${sub ? `<small>${sub}</small>` : ''}</span></label>`;
+  const SEG = (path, opts, cls = '') => `<div class="seg ${cls}" data-seg="${path}">${opts.map(x => `<button type="button" data-val="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+  const ROW = (...a) => `<div class="row">${a.join('')}</div>`;
+  const IF = (c, inner) => `<div data-if="${c}">${inner}</div>`;
+  const UFS = Object.keys(G.ESTADOS).map(k => [k, `${k} - ${G.ESTADOS[k]}`]);
+  const ECS = [['', 'Não informar'], ['solteiro(a)', 'Solteiro(a)'], ['casado(a)', 'Casado(a)'], ['divorciado(a)', 'Divorciado(a)'], ['viúvo(a)', 'Viúvo(a)'], ['separado(a) judicialmente', 'Separado(a) judicialmente'], ['em união estável', 'Em união estável']];
+  const SX = [['M', 'Masculino'], ['F', 'Feminino']];
+
+  function partyHTML(p) {
+    return `
+    ${SEG(p + '.tipo', [['pf', 'Pessoa física'], ['pj', 'Pessoa jurídica']], 'big')}
+    ${IF(p + '.tipo=pf', `
+      ${F('Nome completo', p + '.nome', { cap: 'words', ac: 'name' })}
+      ${ROW(SEL('Sexo (concordância)', p + '.sexo', SX), F('Nacionalidade', p + '.nac', { ph: 'Brasileiro(a)' }))}
+      ${ROW(SEL('Estado civil', p + '.ec', ECS), F('Profissão', p + '.prof', { ph: 'ex.: engenheiro(a)' }))}
+      ${ROW(F('CPF', p + '.cpf', { im: 'numeric', m: 'cpf', ph: '000.000.000-00' }), F('RG (opcional)', p + '.rg', { im: 'numeric' }))}`)}
+    ${IF(p + '.tipo=pj', `
+      ${F('Razão social', p + '.nome', { cap: 'words' })}
+      <label class="fld"><span>CNPJ</span><div class="money"><input data-b="${p}.cnpj" data-m="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" autocomplete="off"><button type="button" class="mini" data-act="cnpj" data-p="${p}">Buscar</button></div></label>
+      <div class="sub">Representante legal</div>
+      ${F('Nome do representante', p + '.rep.nome', { cap: 'words' })}
+      ${ROW(SEL('Sexo', p + '.rep.sexo', SX), F('Qualidade', p + '.rep.qual', { list: 'qualList', ph: 'titular' }))}
+      ${F('CPF do representante', p + '.rep.cpf', { im: 'numeric', m: 'cpf', ph: '000.000.000-00' })}
+      <details><summary>Qualificação completa do representante (opcional)</summary>
+        ${ROW(F('Nacionalidade', p + '.rep.nac', { ph: 'brasileiro(a)' }), SEL('Estado civil', p + '.rep.ec', ECS))}
+        ${F('Profissão', p + '.rep.prof')}
+      </details>`)}
+    <div class="sub">${p === 'c' || p === 'p.cli' ? 'Endereço' : 'Endereço'} ${IF2(p)}</div>
+    ${ROW(F('CEP', p + '.cep', { im: 'numeric', m: 'cep', ph: '00000-000' }), F('Número', p + '.num', { im: 'text' }))}
+    ${F('Rua / logradouro', p + '.rua', { cap: 'words' })}
+    ${ROW(F('Complemento', p + '.comp'), F('Bairro', p + '.bairro', { cap: 'words' }))}
+    ${ROW(F('Cidade', p + '.cidade', { cap: 'words' }), SEL('Estado', p + '.uf', UFS))}
+    ${F('E-mail', p + '.email', { type: 'email', im: 'email', cap: 'none' })}
+    ${F('Telefone / WhatsApp', p + '.tel', { type: 'tel', im: 'tel', m: 'tel', ph: '(00) 00000-0000' })}`;
+  }
+  function IF2(p) { return `<span class="tag" data-if="${p}.tipo=pj">sede</span><span class="tag" data-if="${p}.tipo=pf">residência</span>`; }
+
+  /* ---------- montagem da tela ---------- */
+  function build() {
+    $('#app').innerHTML = `
+    <section class="card">
+      <h2>O que deseja gerar?</h2>
+      ${SEG('doc', [['contrato', 'Contrato'], ['proc', 'Procuração']], 'big')}
+    </section>
+
+    <div data-if="doc=contrato">
+      <section class="card"><h2>Contratante</h2>${partyHTML('c')}</section>
+
+      <section class="card"><h2>Serviço</h2>
+        ${SEL('Tipo de serviço', 'serv.tipo', Object.keys(P).map(k => [k, P[k].nome]))}
+        ${TA('Objeto do contrato', 'serv.objeto', 4, 'O texto completa a frase: "O presente contrato tem por objeto ..."')}
+        <div class="sub">Identificação de autos e processos (opcional)</div>
+        <div id="autos"></div>
+        <button type="button" class="add" data-act="addAuto">+ Adicionar auto ou processo</button>
+        ${F('Complemento (opcional)', 'serv.compl', { ph: 'ex.: lavrados pelo Município de Ponta Grossa, Paraná' })}
+        <details><summary>Editar demais textos do serviço</summary>
+          ${TA('Serviços compreendidos (um por linha)', 'serv.servicos', 8)}
+          ${TA('Serviços não incluídos (deixe vazio para omitir)', 'serv.excl', 3)}
+          <div data-if="hon.exito">
+            ${TA('Definição de proveito econômico', 'serv.proveito', 3)}
+            ${TA('Hipóteses em que o êxito é devido', 'serv.hipoteses', 3)}
+            ${TA('Critério de apuração do proveito', 'serv.apuracao', 3)}
+          </div>
+        </details>
+      </section>
+
+      <section class="card"><h2>Honorários</h2>
+        <div class="chips">${CHK('Valor fixo', 'hon.fixo')}${CHK('Êxito (%)', 'hon.exito')}${CHK('Mensal', 'hon.mensal')}</div>
+
+        ${IF('hon.fixo', `<div class="blk"><div class="sub">Valor fixo</div>
+          ${MN('Valor total fixo', 'hon.fixoValor')}
+          ${TA('Natureza do valor fixo', 'hon.fixoNat', 2)}
+          ${SEL('Forma de pagamento do fixo', 'hon.fixoForma', [['assin', 'À vista, na assinatura'], ['data', 'À vista, em data certa'], ['parcelado', 'Parcelado']])}
+          ${IF('hon.fixoForma=data', F('Data do pagamento', 'hon.fixoData', { type: 'date' }))}
+          ${IF('hon.fixoForma=parcelado', `
+            ${ROW(F('Nº de parcelas', 'hon.nParc', { im: 'numeric', m: 'int' }), SEL('1ª parcela', 'hon.parcInicio', [['assin', 'Na assinatura'], ['data', 'Em data certa']]))}
+            ${F('Data da 1ª parcela com data (as demais são mensais)', 'hon.parcData', { type: 'date' })}
+            <button type="button" class="add" data-act="genParc">Gerar parcelas</button>
+            <div id="parcelas"></div>
+            <div class="note" id="parcSum"></div>
+            <button type="button" class="add" data-act="addParc">+ Adicionar parcela</button>`)}
+        </div>`)}
+
+        ${IF('hon.exito', `<div class="blk"><div class="sub">Honorários de êxito</div>
+          ${ROW(PC('Percentual', 'hon.exitoPct'), MN('Teto (opcional)', 'hon.exitoTeto'))}
+          ${F('Prazo para pagar o êxito, em dias (opcional)', 'hon.exitoDias', { im: 'numeric', m: 'int', ph: 'vazio = após a definição do proveito' })}
+        </div>`)}
+
+        ${IF('hon.mensal', `<div class="blk"><div class="sub">Honorários mensais</div>
+          ${ROW(MN('Valor mensal', 'hon.mensalValor'), F('Dia do vencimento', 'hon.mensalDia', { im: 'numeric', m: 'int' }))}
+          ${ROW(F('Início (opcional)', 'hon.mensalInicio', { type: 'date' }), F('Nº de meses (opcional)', 'hon.mensalMeses', { im: 'numeric', m: 'int', ph: 'vazio = indeterminado' }))}
+        </div>`)}
+
+        <div id="needTotal" class="blk warnbox" hidden>
+          <div class="sub">Valor máximo total de referência</div>
+          <p class="note">Sem teto no êxito ou sem prazo na mensalidade não há como somar o valor máximo. Informe uma base para calcular a multa e o pagamento substitutivo.</p>
+          ${MN('Valor máximo total', 'hon.totalManual')}
+        </div>
+
+        <div class="summary" id="sum"></div>
+      </section>
+
+      <section class="card"><h2>Recebimento</h2>
+        ${SEL('Meio de pagamento', 'hon.meio', [['', 'Não especificar'], ['pix', 'PIX'], ['transf', 'Transferência bancária'], ['boleto', 'Boleto bancário'], ['cartao', 'Cartão'], ['dinheiro', 'Dinheiro']])}
+        ${IF('hon.meio!=', F('Dados para pagamento (opcional)', 'hon.meioDet', { ph: 'ex.: chave PIX CNPJ 00.000.000/0000-00' }))}
+        ${CHK('Cláusula de mora por atraso', 'opt.mora')}
+        ${IF('opt.mora', ROW(PC('Multa', 'opt.moraMulta'), PC('Juros ao mês', 'opt.moraJuros')) + SEL('Correção monetária', 'opt.moraIndice', [['IPCA', 'IPCA'], ['INPC', 'INPC'], ['IGP-M', 'IGP-M'], ['none', 'Sem correção']]))}
+      </section>
+
+      <section class="card"><h2>Cláusulas e opções</h2>
+        ${CHK('Multa por rescisão pelo contratante', 'opt.multa', 'Calculada sobre o valor máximo total dos honorários')}
+        ${IF('opt.multa', PC('Percentual da multa', 'opt.multaPct'))}
+        <div data-if="hon.exito">
+          ${CHK('Pagamento substitutivo se houver parcelamento do débito', 'opt.subst', 'Substitui o saldo do êxito')}
+          ${IF('opt.subst', PC('Percentual substitutivo', 'opt.substPct'))}
+        </div>
+        ${CHK('Vencimento antecipado dos honorários', 'opt.venc')}
+        ${CHK('Duas testemunhas no fim do contrato', 'opt.test')}
+        ${CHK('Valores e percentuais por extenso', 'opt.extenso', 'Ex.: R$ 10.000,00 (dez mil reais)')}
+        ${F('Foro (Comarca de ...)', 'opt.foro')}
+        ${ROW(F('Local', 'opt.local'), F('Data (apague para deixar em branco)', 'opt.data', { type: 'date' }))}
+      </section>
+    </div>
+
+    <div data-if="doc=proc">
+      <section class="card"><h2>Sentido da procuração</h2>
+        ${SEG('p.dir', [['w', 'Walfrido outorga a advogados'], ['c', 'Cliente outorga a Walfrido']], 'stack')}
+      </section>
+
+      ${IF('p.dir=c', `<section class="card"><h2>Outorgante (cliente)</h2>${partyHTML('p.cli')}</section>`)}
+
+      ${IF('p.dir=w', `<section class="card"><h2>Outorgados</h2>
+        <div id="outs"></div>
+        <div class="chips2" id="outChips"></div>
+        ${F('Endereço profissional comum', 'p.endProf')}
+      </section>`)}
+
+      <section class="card"><h2>Poderes</h2>
+        <label class="fld"><span>Modelo de finalidade</span><select data-act="finpreset">${['', ...Object.keys(P)].map(k => `<option value="${k}">${k ? esc(P[k].nome) : 'Escolher um modelo...'}</option>`).join('')}</select></label>
+        ${TA('Poderes especiais para (finalidade)', 'p.finalidade', 4, 'Aparece em maiúsculas, como no modelo.')}
+        ${CHK('Poderes especiais', 'p.especiais', 'Confessar, transigir, desistir, renunciar, receber e dar quitação')}
+        ${CHK('Substabelecer com ou sem reserva', 'p.subst')}
+        ${CHK('Ressalva do art. 105, § 4º do CPC', 'p.art105', 'Salvo intimações na fase de cumprimento de sentença')}
+        ${ROW(F('Local', 'p.local'), F('Data (apague para deixar em branco)', 'p.data', { type: 'date' }))}
+      </section>
+    </div>
+
+    <datalist id="espList"><option value="Autos de Infração"><option value="Autos de Execução Fiscal/Infração"><option value="Execução Fiscal nº"><option value="Processo Administrativo nº"><option value="Processo Judicial nº"><option value="Benefício nº"><option value="Ação nº"></datalist>
+    <datalist id="qualList"><option value="titular"><option value="sócio(a) administrador(a)"><option value="diretor(a)"><option value="procurador(a)"><option value="representante legal"></datalist>
+    <p class="foot">Os dados do advogado são fixos. Revise sempre o texto antes de colher assinatura.</p>`;
+  }
+
+  /* ---------- repetidores ---------- */
+  function renderAutos() {
+    $('#autos').innerHTML = S.serv.autos.map((a, i) => `<div class="rep"><div class="rep-h"><b>Feito ${i + 1}</b><button type="button" class="x" data-act="delAuto" data-i="${i}" aria-label="Remover">Remover</button></div>
+      ${F('Espécie', `serv.autos.${i}.esp`, { list: 'espList', ph: P[S.serv.tipo] && P[S.serv.tipo].espSug || 'ex.: Processo nº' })}
+      ${ROW(F('Número', `serv.autos.${i}.num`, { ph: 'ex.: 2488/2026' }), MN('Valor (opcional)', `serv.autos.${i}.valor`))}</div>`).join('');
+  }
+  function renderParcelas() {
+    const box = $('#parcelas'); if (!box) return;
+    box.innerHTML = S.hon.parcelas.map((p, i) => `<div class="rep"><div class="rep-h"><b>Parcela ${i + 1}</b><button type="button" class="x" data-act="delParc" data-i="${i}">Remover</button></div>
+      ${MN('Valor', `hon.parcelas.${i}.valor`)}
+      ${CHK('Na data de assinatura', `hon.parcelas.${i}.assin`)}
+      ${IF(`hon.parcelas.${i}.assin=false`, F('Vencimento', `hon.parcelas.${i}.data`, { type: 'date' }))}</div>`).join('');
+  }
+  function renderOuts() {
+    const box = $('#outs'); if (!box) return;
+    box.innerHTML = S.p.outorgados.map((x, i) => `<div class="rep"><div class="rep-h"><b>${esc(x.nome || 'Outorgado ' + (i + 1))}</b><button type="button" class="x" data-act="delOut" data-i="${i}">Remover</button></div>
+      ${SEG(`p.outorgados.${i}.tipo`, [['adv', 'Advogado(a)'], ['soc', 'Sociedade']])}
+      ${F('Nome', `p.outorgados.${i}.nome`, { cap: 'words' })}
+      ${IF(`p.outorgados.${i}.tipo=adv`, ROW(SEL('Sexo', `p.outorgados.${i}.sexo`, SX), SEL('Estado civil', `p.outorgados.${i}.ec`, ECS)) + F('Nacionalidade', `p.outorgados.${i}.nac`))}
+      ${ROW(F('OAB nº', `p.outorgados.${i}.oab`, { im: 'numeric', m: 'oab' }), SEL('UF da OAB', `p.outorgados.${i}.oabUf`, UFS))}
+      ${IF(`p.outorgados.${i}.tipo=soc`, F('CNPJ', `p.outorgados.${i}.cnpj`, { im: 'numeric', m: 'cnpj' }))}</div>`).join('');
+    const have = n => S.p.outorgados.some(x => x.nome === n);
+    $('#outChips').innerHTML = `${have('Débora Maceno') ? '' : '<button type="button" class="chip" data-act="addOut" data-k="deb">+ Débora Maceno</button>'}${have('Eder Shoiti Hashimoto') ? '' : '<button type="button" class="chip" data-act="addOut" data-k="eder">+ Eder Shoiti Hashimoto</button>'}<button type="button" class="chip" data-act="addOut" data-k="novo">+ Outro(a) advogado(a)</button>`;
+  }
+
+  /* ---------- sincronização estado <-> tela ---------- */
+  function fill(root) {
+    $$('[data-b]', root).forEach(el => {
+      const v = get(S, el.dataset.b);
+      if (el.type === 'checkbox') el.checked = !!v;
+      else if (el.value !== String(v == null ? '' : v)) el.value = v == null ? '' : v;
+    });
+  }
+  function evalIf(expr) {
+    return expr.split('&').every(t => {
+      t = t.trim(); let m;
+      if ((m = /^(.+?)!=(.*)$/.exec(t))) return String(get(S, m[1])) !== m[2];
+      if ((m = /^(.+?)=(.*)$/.exec(t))) return String(get(S, m[1])) === m[2];
+      return !!get(S, t);
+    });
+  }
+  function refresh() {
+    $$('[data-if]').forEach(el => { el.hidden = !evalIf(el.dataset.if); });
+    $$('[data-seg]').forEach(seg => { const v = String(get(S, seg.dataset.seg)); $$('button', seg).forEach(b => b.classList.toggle('on', b.dataset.val === v)); });
+    const K = G.compute(S);
+    $('#needTotal').hidden = !(S.doc === 'contrato' && K.precisaTotal && (S.hon.fixo || S.hon.exito || S.hon.mensal));
+    renderSummary(K);
+    const ps = $('#parcSum');
+    if (ps) { const d = Math.round((K.fixo - K.somaParcelas) * 100) / 100; ps.textContent = S.hon.parcelas.length ? `Soma das parcelas: R$ ${G.fmt(K.somaParcelas)}` + (d === 0 ? ' (confere com o valor fixo)' : ` (diferença de R$ ${G.fmt(Math.abs(d))} em relação ao valor fixo)`) : ''; ps.className = 'note' + (S.hon.parcelas.length && d !== 0 ? ' bad' : ''); }
+    ['c', 'p.cli'].forEach(p => {
+      const pj = get(S, p + '.tipo') === 'pj';
+      $$(`[data-b="${p}.${pj ? 'cnpj' : 'cpf'}"]`).forEach(el => { const val = el.value, ok = !val || (pj ? G.validCNPJ(val) : G.validCPF(val)); el.closest('label').classList.toggle('warn', !ok); });
+    });
+  }
+  function renderSummary(K) {
+    const h = S.hon, o = S.opt, r = [];
+    if (h.fixo) r.push(['Fixo', 'R$ ' + G.fmt(K.fixo)]);
+    if (h.exito) r.push(['Êxito', `${String(S.hon.exitoPct || '0')}%` + (K.teto > 0 ? ` (teto R$ ${G.fmt(K.teto)})` : ' (sem teto)')]);
+    if (h.mensal) r.push(['Mensal', `R$ ${G.fmt(K.mensal)}` + (K.meses > 0 ? ` por ${K.meses} meses` : ' (prazo indeterminado)')]);
+    r.push(['Valor máximo total', K.total != null ? 'R$ ' + G.fmt(K.total) + (K.usaManual ? ' (informado)' : '') : 'a definir']);
+    if (o.multa) r.push([`Multa por rescisão (${S.opt.multaPct || 0}%)`, K.multa != null ? 'R$ ' + G.fmt(K.multa) : 'a definir']);
+    if (o.subst && h.exito) r.push([`Pagamento substitutivo (${S.opt.substPct || 0}%)`, K.subst != null ? 'R$ ' + G.fmt(K.subst) : 'a definir']);
+    $('#sum').innerHTML = `<div class="sub">Resumo calculado</div>` + r.map(x => `<div class="srow"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('');
+  }
+
+  /* ---------- eventos ---------- */
+  function applyMask(el) {
+    const m = el.dataset.m; if (!m) return;
+    if (G.MASK[m]) el.value = G.MASK[m](el.value);
+    else if (m === 'int') el.value = el.value.replace(/\D/g, '');
+    else if (m === 'dec') { let v = el.value.replace(/[^\d,.]/g, '').replace('.', ','); const i = v.indexOf(','); if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/,/g, ''); el.value = v; }
+  }
+  function applyPreset(k) {
+    const pr = P[k]; if (!pr) return;
+    Object.assign(S.serv, { objeto: pr.objeto, servicos: pr.servicos, excl: pr.excl, proveito: pr.proveito, hipoteses: pr.hipoteses, apuracao: pr.apuracao });
+    S.opt.subst = pr.subst; S.p.finalidade = pr.finalidade || S.p.finalidade;
+    fill(document); renderAutos(); fillAll();
+  }
+  function fillAll() { fill(document); }
+  document.addEventListener('input', e => {
+    const el = e.target; if (!el.dataset || !el.dataset.b) return;
+    applyMask(el);
+    set(S, el.dataset.b, el.type === 'checkbox' ? el.checked : el.value);
+    if (el.dataset.b === 'serv.tipo') applyPreset(el.value);
+    if (/\.cep$/.test(el.dataset.b) && G.MASK.cep(el.value).length === 9) buscarCep(el.dataset.b.replace(/\.cep$/, ''));
+    refresh(); save();
+  });
+  document.addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset && el.dataset.act === 'finpreset' && el.value) { S.p.finalidade = P[el.value].finalidade; fill(document); el.value = ''; refresh(); save(); }
+    if (el.dataset && el.dataset.b && el.type === 'checkbox') { set(S, el.dataset.b, el.checked); refresh(); save(); }
+  });
+  function addMonths(iso, n) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return '';
+    const y = +m[1], mo = +m[2] - 1 + n, d = +m[3], last = new Date(y, mo + 1, 0).getDate(), dt = new Date(y, mo, Math.min(d, last));
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+  document.addEventListener('click', e => {
+    const seg = e.target.closest('[data-seg] button'); if (seg) {
+      const path = seg.parentElement.dataset.seg; set(S, path, seg.dataset.val);
+      refresh(); save(); return;
+    }
+    const b = e.target.closest('[data-act]'); if (!b || b.tagName === 'SELECT') return;
+    const a = b.dataset.act, i = +b.dataset.i;
+    if (a === 'addAuto') { S.serv.autos.push({ esp: S.serv.autos.length ? S.serv.autos[S.serv.autos.length - 1].esp : '', num: '', valor: '' }); renderAutos(); fillAll(); }
+    if (a === 'delAuto') { S.serv.autos.splice(i, 1); renderAutos(); fillAll(); }
+    if (a === 'addParc') { S.hon.parcelas.push({ valor: '', assin: false, data: '' }); renderParcelas(); fillAll(); }
+    if (a === 'delParc') { S.hon.parcelas.splice(i, 1); renderParcelas(); fillAll(); }
+    if (a === 'genParc') {
+      const n = Math.max(2, Math.min(60, parseInt(S.hon.nParc) || 2)), tot = Math.round(G.parseMoney(S.hon.fixoValor) * 100);
+      if (!tot) return toast('Informe primeiro o valor total fixo.');
+      const base = Math.floor(tot / n), rest = tot - base * n, ps = [];
+      for (let k = 0; k < n; k++) {
+        const assin = S.hon.parcInicio === 'assin' && k === 0, off = S.hon.parcInicio === 'assin' ? k - 1 : k;
+        ps.push({ valor: G.fmt((base + (k === 0 ? rest : 0)) / 100), assin, data: assin ? '' : addMonths(S.hon.parcData, off) });
+      }
+      S.hon.parcelas = ps; renderParcelas(); fillAll();
+    }
+    if (a === 'addOut') {
+      const k = b.dataset.k;
+      S.p.outorgados.push(k === 'deb' ? { tipo: 'adv', nome: 'Débora Maceno', sexo: 'F', nac: 'Brasileiro(a)', ec: 'casado(a)', oabUf: 'PR', oab: '28.804', cnpj: '' }
+        : k === 'eder' ? { tipo: 'adv', nome: 'Eder Shoiti Hashimoto', sexo: 'M', nac: 'Brasileiro(a)', ec: 'casado(a)', oabUf: 'PR', oab: '65.108', cnpj: '' }
+        : { tipo: 'adv', nome: '', sexo: 'M', nac: 'Brasileiro(a)', ec: '', oabUf: 'PR', oab: '', cnpj: '' });
+      renderOuts(); fillAll();
+    }
+    if (a === 'delOut') { S.p.outorgados.splice(i, 1); renderOuts(); fillAll(); }
+    if (a === 'cnpj') buscarCnpj(b.dataset.p);
+    refresh(); save();
+  });
+
+  /* ---------- consultas opcionais (precisam de internet) ---------- */
+  async function buscarCep(p) {
+    try {
+      const cep = G.MASK.cep(get(S, p + '.cep')).replace(/\D/g, ''); const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`); const j = await r.json();
+      if (j.erro) return;
+      if (j.logradouro) set(S, p + '.rua', j.logradouro); if (j.bairro) set(S, p + '.bairro', j.bairro); if (j.localidade) set(S, p + '.cidade', j.localidade); if (j.uf) set(S, p + '.uf', j.uf);
+      fillAll(); refresh(); save();
+    } catch (e) { /* sem internet: segue o preenchimento manual */ }
+  }
+  async function buscarCnpj(p) {
+    const d = (get(S, p + '.cnpj') || '').replace(/\D/g, ''); if (d.length !== 14) return toast('Digite o CNPJ completo para buscar.');
+    try {
+      const r = await fetch(`https://brasilapi.com.br/api/cnpj/v1/${d}`); if (!r.ok) throw 0; const j = await r.json();
+      set(S, p + '.nome', j.razao_social || get(S, p + '.nome'));
+      if (j.cep) set(S, p + '.cep', G.MASK.cep(String(j.cep))); if (j.logradouro) set(S, p + '.rua', [j.descricao_tipo_de_logradouro, j.logradouro].filter(Boolean).join(' ').replace(/\s+/g, ' '));
+      if (j.numero) set(S, p + '.num', j.numero); if (j.complemento) set(S, p + '.comp', j.complemento); if (j.bairro) set(S, p + '.bairro', j.bairro);
+      if (j.municipio) set(S, p + '.cidade', j.municipio); if (j.uf) set(S, p + '.uf', j.uf);
+      fillAll(); refresh(); save(); toast('Dados preenchidos. Confira antes de gerar.');
+    } catch (e) { toast('Não foi possível buscar agora. Preencha manualmente.'); }
+  }
+
+  /* ---------- validação ---------- */
+  function validate() {
+    const er = [], bad = (msg, sel) => er.push({ msg, sel });
+    const K = G.compute(S);
+    if (S.doc === 'contrato') {
+      const c = S.c;
+      if (!G.E(c.nome)) bad(c.tipo === 'pj' ? 'Informe a razão social do contratante.' : 'Informe o nome do contratante.', '[data-b="c.nome"]');
+      if (c.tipo === 'pj' ? !G.E(c.cnpj) : !G.E(c.cpf)) bad(c.tipo === 'pj' ? 'Informe o CNPJ do contratante.' : 'Informe o CPF do contratante.', c.tipo === 'pj' ? '[data-b="c.cnpj"]' : '[data-b="c.cpf"]');
+      if (c.tipo === 'pj' && !G.E(c.rep.nome)) bad('Informe o representante legal da empresa.', '[data-b="c.rep.nome"]');
+      if (!G.E(S.serv.objeto)) bad('Preencha o objeto do contrato.', '[data-b="serv.objeto"]');
+      if (!S.hon.fixo && !S.hon.exito && !S.hon.mensal) bad('Escolha ao menos uma forma de honorários.', '[data-b="hon.fixo"]');
+      if (S.hon.fixo && !K.fixo) bad('Informe o valor fixo.', '[data-b="hon.fixoValor"]');
+      if (S.hon.fixo && S.hon.fixoForma === 'data' && !G.dataExt(S.hon.fixoData)) bad('Informe a data do pagamento do valor fixo.', '[data-b="hon.fixoData"]');
+      if (S.hon.fixo && S.hon.fixoForma === 'parcelado') {
+        if (S.hon.parcelas.length < 2) bad('Gere ou adicione ao menos duas parcelas.', '[data-act="genParc"]');
+        else if (Math.abs(K.somaParcelas - K.fixo) > 0.001) bad('A soma das parcelas difere do valor fixo.', '#parcSum');
+        else if (S.hon.parcelas.some(p => !p.assin && !G.dataExt(p.data))) bad('Informe o vencimento de todas as parcelas.', '#parcelas');
+      }
+      if (S.hon.exito && !(K.pct > 0)) bad('Informe o percentual de êxito.', '[data-b="hon.exitoPct"]');
+      if (S.hon.mensal && !K.mensal) bad('Informe o valor mensal.', '[data-b="hon.mensalValor"]');
+      if (K.precisaTotal && K.total == null) bad('Informe o valor máximo total de referência.', '[data-b="hon.totalManual"]');
+    } else {
+      if (!G.E(S.p.finalidade)) bad('Preencha a finalidade dos poderes.', '[data-b="p.finalidade"]');
+      if (S.p.dir === 'c') {
+        const c = S.p.cli;
+        if (!G.E(c.nome)) bad('Informe o nome do outorgante.', '[data-b="p.cli.nome"]');
+        if (c.tipo === 'pj' ? !G.E(c.cnpj) : !G.E(c.cpf)) bad('Informe o CPF ou CNPJ do outorgante.', c.tipo === 'pj' ? '[data-b="p.cli.cnpj"]' : '[data-b="p.cli.cpf"]');
+      } else {
+        const L = S.p.outorgados;
+        if (!L.length) bad('Adicione ao menos um outorgado.', '#outChips');
+        L.forEach((x, i) => { if (!G.E(x.nome) || !G.E(x.oab)) bad('Informe nome e OAB de todos os outorgados.', `[data-b="p.outorgados.${i}.nome"]`); });
+      }
+    }
+    return er;
+  }
+
+  /* ---------- geração ---------- */
+  const MIME = { pdf: 'application/pdf', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+  const ymd = () => new Date().toISOString().slice(0, 10);
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3800); }
+  function gerar() {
+    const er = validate();
+    if (er.length) { toast(er[0].msg); const el = $(er[0].sel); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); const lb = el.closest('label'); if (lb) { lb.classList.add('warn'); setTimeout(() => lb.classList.remove('warn'), 2500); } if (el.focus && el.tagName !== 'DIV') try { el.focus({ preventScroll: true }); } catch (x) {} } return; }
+    LAST = S.doc === 'contrato' ? G.buildContrato(S) : G.buildProc(S);
+    $('#shTitle').textContent = LAST.title; $('#pv').hidden = true; $('#pvBtn').textContent = 'Ver prévia';
+    $('#sheet').classList.add('on'); document.body.classList.add('lock');
+    $('#btnShare').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array(1)], 'a.pdf', { type: MIME.pdf })] }));
+  }
+  function fileOf(kind) { const bytes = kind === 'pdf' ? G.makePDF(LAST) : G.makeDOCX(LAST); return { blob: new Blob([bytes], { type: MIME[kind] }), name: `${LAST.file}_${ymd()}.${kind}` }; }
+  function baixar(kind) {
+    try {
+      const f = fileOf(kind), a = document.createElement('a'); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 6000); toast(kind === 'pdf' ? 'PDF gerado.' : 'Arquivo Word gerado.');
+    } catch (e) { toast('Não foi possível gerar o arquivo: ' + e.message); }
+  }
+  async function compartilhar() { try { const f = fileOf('pdf'); await navigator.share({ files: [new File([f.blob], f.name, { type: MIME.pdf })], title: LAST.title }); } catch (e) {} }
+  function previa() {
+    const pv = $('#pv'); pv.hidden = !pv.hidden; $('#pvBtn').textContent = pv.hidden ? 'Ver prévia' : 'Ocultar prévia';
+    if (!pv.hidden) { pv.innerHTML = `<div class="pv-wrap"><div class="pv-scale">${G.previewHTML(LAST)}</div></div>`; fit(); }
+  }
+  function fit() {
+    const w = $('.pv-wrap'); if (!w) return; const s = w.clientWidth / 595, sc = $('.pv-scale', w);
+    sc.style.transform = `scale(${s})`; w.style.height = (sc.scrollHeight * s) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  $('#btnGerar').addEventListener('click', gerar);
+  $('#btnPdf').addEventListener('click', () => baixar('pdf'));
+  $('#btnDocx').addEventListener('click', () => baixar('docx'));
+  $('#btnShare').addEventListener('click', compartilhar);
+  $('#pvBtn').addEventListener('click', previa);
+  $('#btnClose').addEventListener('click', () => { $('#sheet').classList.remove('on'); document.body.classList.remove('lock'); });
+  $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') $('#btnClose').click(); });
+  $('#btnNovo').addEventListener('click', () => { if (confirm('Limpar todos os campos e começar um novo documento?')) { S = G.estadoInicial(); try { localStorage.removeItem(KEY); } catch (e) {} init(); window.scrollTo(0, 0); } });
+
+  function init() { build(); renderAutos(); renderParcelas(); renderOuts(); fillAll(); refresh(); }
+  init();
+  window.__GERUI = { get S() { return S; }, gerar, validate };
+})();
+</script>
+</body>
+</html>
